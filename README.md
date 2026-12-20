@@ -53,3 +53,13 @@ Downloads are cached in `.cache/`. Delete that folder to fetch everything again.
 - `data/noaa_snapshot.json`: fallback copy of the NOAA layer
 - `data/basemap.json`: Natural Earth layers
 - `scripts/build_data.py`: builds everything in `data/`
+
+## License
+
+The code (`index.html`, `style.css`, `app.js`, `scripts/`) is released under the [MIT License](LICENSE).
+
+The files in `data/` are converted from other sources and keep those sources' licenses:
+
+- NOAA NCEI marine database: CC0 1.0 (public domain)
+- USGS data releases and Natural Earth: public domain
+- Global lake synthesis, global soil dataset and Gedik et al. 2026 river data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reuse requires crediting the original authors. Their citations are listed above and in each sample's popup.
