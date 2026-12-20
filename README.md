@@ -2,9 +2,11 @@
 
 An interactive Leaflet map of measured microplastic levels in oceans, beaches, lakes, rivers, sediments, soils and groundwater. Its design follows [AQmap](https://aqmap.ca): a dark map, numbered markers colored by level, marker shapes by source type, and a detail popup for every sample.
 
-## Run it
+**Open the map: <https://berkcoder.github.io/microplastics-map/>**
 
-The page loads its data with `fetch`, so serve the folder instead of opening the file directly:
+## Run it locally
+
+To work on the map on your own computer, serve the folder instead of opening the file directly (the page loads its data with `fetch`):
 
 ```bash
 cd microplastics-map
