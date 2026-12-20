@@ -1,6 +1,6 @@
 # Microplastics Map
 
-An interactive Leaflet map of measured microplastic levels in oceans, beaches, lakes, rivers, sediments, soils and groundwater. Its design follows [AQmap](https://aqmap.ca): a dark map, numbered markers colored by level, marker shapes by source type, and a detail popup for every sample.
+An interactive Leaflet map of measured microplastic levels in oceans, beaches, lakes, rivers, sediments, soils and groundwater. Design inspired by [AQmap](https://aqmap.ca)
 
 **Open the map: <https://berkcoder.github.io/microplastics-map/>**
 
