@@ -1,5 +1,5 @@
 {
- "built": "2026-12-20T16:56+00:00",
+ "built": "2026-12-20T17:43+00:00",
  "datasets": [
   {
    "id": "lakes",
@@ -156,6 +156,24 @@
    "license": "CC BY 4.0",
    "region": "Türkiye",
    "updated": "2026-12-18"
+  },
+  {
+   "id": "hudson",
+   "name": "Microplastics in the Lower Hudson River Estuary, 2016–2019",
+   "short": "Hudson River Park & Brooklyn College (Mendeley Data)",
+   "org": "Hudson River Park Trust and Brooklyn College (CUNY)",
+   "kind": "sci",
+   "url": "https://doi.org/10.17632/32j6z6rcc2.1",
+   "doi": "https://doi.org/10.1016/j.marpolbul.2020.111702",
+   "license": "CC BY 4.0",
+   "region": "Hudson River Park waters, Chambers St to 59th St, Manhattan",
+   "updated": "2020-11-03",
+   "rid": "hudson",
+   "rlabel": "Lower Hudson River, NYC",
+   "one": true,
+   "note": "Related work: Lamont-Doherty Earth Observatory scientists sampled water and sediment from Riverkeeper’s patrol boat at seven New York City stops in July 2017 and found plastics at all of them. That pilot published no counts or sample locations, so it can’t be mapped.",
+   "menuNote": "Lamont-Doherty and Riverkeeper's 2017 NYC sampling published no counts, so it isn't shown.",
+   "noteUrl": "https://www.riverkeeper.org/news-and-events/news-and-updates/scientists-sample-hudson-river-nyc-waterways-study-microplastics-microbeads"
   }
  ],
  "refs": [
@@ -1354,6 +1372,10 @@
   {
    "t": "Gedik, K., Akdemir, T., İşseven, N., Eryaşar, A.R., Terzi, Y., Gündoğdu, S., Öztürk, R.Ç., Mutlu, T., and Dalgıç, G. (2026). Riverine microplastic concentrations and characterization in 10 Turkish Aegean and Mediterranean drainage basins. iScience.",
    "doi": "https://doi.org/10.5281/zenodo.25364583"
+  },
+  {
+   "t": "Polanco, H., Hayes, S., Roble, C., Krupitsky, M., and Branco, B. (2020). The presence and significance of microplastics in surface water in the Lower Hudson River Estuary 2016–2019: A research note. Marine Pollution Bulletin 161, 111702.",
+   "doi": "https://doi.org/10.1016/j.marpolbul.2020.111702"
   }
  ]
 }

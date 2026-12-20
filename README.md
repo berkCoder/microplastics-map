@@ -24,6 +24,7 @@ Then open <http://localhost:8765>.
 | Soil | [A global dataset of soil microplastics 2005–2026](https://doi.org/10.5281/zenodo.20806151) (Zenodo, CC BY 4.0) | Converted once |
 | Rivers, lake and river sediment, groundwater | 10 U.S. Geological Survey data releases on [ScienceBase](https://www.sciencebase.gov) (public domain) | Converted once |
 | Rivers (Türkiye) | [Gedik et al. 2026](https://doi.org/10.5281/zenodo.25364583) (Zenodo, CC BY 4.0) | Converted once |
+| Lower Hudson River, NYC (regional layer) | Hudson River Park and Brooklyn College survey, 2016–2019: [data on Mendeley Data](https://doi.org/10.17632/32j6z6rcc2.1) (CC BY 4.0) for [Polanco et al. 2020](https://doi.org/10.1016/j.marpolbul.2020.111702) | Converted once from the copies in `sources/hudson/` |
 | Base map | [Natural Earth](https://www.naturalearthdata.com) land, borders, lakes, rivers, cities (public domain) | Converted once into `data/basemap.json` |
 
 Only NOAA offers a query API. The research and USGS datasets are published files, so `scripts/build_data.py` downloads them through the Zenodo and ScienceBase APIs and converts them into one format.
@@ -39,6 +40,16 @@ python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
 ```
 
 Downloads are cached in `.cache/`. Delete that folder to fetch everything again. The NOAA snapshot is always refreshed.
+
+## Regional layer: Lower Hudson River
+
+The Layers menu (top right) has a **Regional studies** section. It turns on or off the Hudson River Park and Brooklyn College survey and zooms to it. The survey took 68 surface net tows between 2016 and 2019 at four stations off Manhattan: a channel and a near-shore station downtown and in midtown, between Chambers and 59th Streets. Concentrations are in particles per km² of water surface.
+
+- **Corrected dates:** seven samples carry a year in the data file that doesn't match their file (for example 2019-10-10 in the 2018 file). They are dated to their file's year, and the popup shows the date as recorded.
+- **Outlying position:** one sample (C1, June 12, 2019) has coordinates 3.5 km from its station's other samples. It is mapped where the file puts it, with a note in its popup.
+- **Not rescaled:** the data release doesn't give the net's mesh size. These are the only river samples in particles/km², and they all come from one study using one method, so they are ranked among themselves as measured.
+
+Lamont-Doherty Earth Observatory scientists also sampled water and sediment from Riverkeeper's patrol boat at seven New York City stops in July 2017 ([Riverkeeper's post](https://www.riverkeeper.org/news-and-events/news-and-updates/scientists-sample-hudson-river-nyc-waterways-study-microplastics-microbeads)). They found plastics at every stop, but published no counts or sample locations, so that pilot isn't on the map. The regional layer and the Data sources panel note it.
 
 ## Reading the map
 
@@ -80,6 +91,7 @@ The choice of target range doesn't change the ranking, only the displayed estima
 - `data/noaa_snapshot.json`: fallback copy of the NOAA layer
 - `data/basemap.json`: Natural Earth layers
 - `scripts/build_data.py`: builds everything in `data/`
+- `sources/hudson/`: the Hudson River Park data files as published on Mendeley Data, kept here because Mendeley refuses scripted downloads
 
 ## License
 
@@ -89,4 +101,4 @@ The files in `data/` are converted from other sources and keep those sources' li
 
 - NOAA NCEI marine database: CC0 1.0 (public domain)
 - USGS data releases and Natural Earth: public domain
-- Global lake synthesis, global soil dataset and Gedik et al. 2026 river data: [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reuse requires crediting the original authors. Their citations are listed above and in each sample's popup.
+- Global lake synthesis, global soil dataset, Gedik et al. 2026 river data and the Hudson River Park survey (including the files in `sources/hudson/`): [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Reuse requires crediting the original authors. Their citations are listed above and in each sample's popup.

@@ -748,6 +748,87 @@ def build_turkey():
             })
 
 
+# ------------------------------------- Lower Hudson River (Mendeley Data)
+
+HUDSON_SITES = {
+    "C1": ("Downtown channel", "Channel"), "NS1": ("Downtown near-shore", "Near-shore"),
+    "C2": ("Midtown channel", "Channel"), "NS2": ("Midtown near-shore", "Near-shore"),
+}
+
+
+def hudson_position(text):
+    t = str(text or "").upper()
+    how = "CTD probe" if "CTD" in t else "Google Maps" if "GOOGLE" in t else "Phone GPS" if "GPS" in t else None
+    if not how:
+        return None
+    return how + (", start of tow" if "START" in t else ", end of tow" if "END" in t else "")
+
+
+def build_hudson():
+    print("Lower Hudson River (Hudson River Park & Brooklyn College) …")
+    # Mendeley Data refuses scripted downloads, so the four CC BY 4.0 spreadsheets and the
+    # dataset record are kept in sources/hudson/ as downloaded from doi.org/10.17632/32j6z6rcc2.1.
+    folder = Path(__file__).resolve().parent.parent / "sources" / "hudson"
+    meta = json.loads((folder / "mendeley_record.json").read_text(encoding="utf-8"))
+    ds = dataset(id="hudson", name="Microplastics in the Lower Hudson River Estuary, 2016–2019",
+                 short="Hudson River Park & Brooklyn College (Mendeley Data)",
+                 org="Hudson River Park Trust and Brooklyn College (CUNY)", kind="sci",
+                 url="https://doi.org/10.17632/32j6z6rcc2.1", doi="https://doi.org/10.1016/j.marpolbul.2020.111702",
+                 license="CC BY 4.0", region="Hudson River Park waters, Chambers St to 59th St, Manhattan",
+                 updated=meta["publish_date"][:10], rid="hudson", rlabel="Lower Hudson River, NYC", one=True,
+                 note="Related work: Lamont-Doherty Earth Observatory scientists sampled water and sediment from "
+                      "Riverkeeper’s patrol boat at seven New York City stops in July 2017 and found plastics at all of them. "
+                      "That pilot published no counts or sample locations, so it can’t be mapped.",
+                 menuNote="Lamont-Doherty and Riverkeeper's 2017 NYC sampling published no counts, so it isn't shown.",
+                 noteUrl="https://www.riverkeeper.org/news-and-events/news-and-updates/scientists-sample-hudson-river-nyc-waterways-study-microplastics-microbeads")
+    ref = REFS.add("Polanco, H., Hayes, S., Roble, C., Krupitsky, M., and Branco, B. (2020). The presence and significance of "
+                   "microplastics in surface water in the Lower Hudson River Estuary 2016–2019: A research note. "
+                   "Marine Pollution Bulletin 161, 111702.", "10.1016/j.marpolbul.2020.111702")
+    for f in sorted(meta["files"], key=lambda f: f["filename"]):
+        year = int(re.search(r"20\d\d", f["filename"]).group())
+        path = folder / f["filename"]
+        ws = openpyxl.load_workbook(path, read_only=True, data_only=True).worksheets[0]
+        rows = [r for r in ws.iter_rows(values_only=True)]
+        head = [str(h or "").strip() for h in rows[0]]
+        for i, row in enumerate(rows[1:]):
+            r = dict(zip(head, row))
+            site = HUDSON_SITES.get(str(r.get("Sample Name") or "").strip())
+            when = r.get("Date")
+            if not site or not hasattr(when, "year"):
+                continue
+            lon = num(re.sub(r"[^0-9.\-]", "", str(r.get("Longitude"))))
+            day = when.date()
+            fixed = None
+            if day.year != year:
+                fixed = day.isoformat()
+                day = day.replace(year=year)
+            note = str(r.get("Notes") or r.get("Notes:") or "").strip()
+            borrowed = year == 2016 and day.month in (8, 9)
+            add({
+                "id": f"hudson-{year}-{i}", "e": "river", "k": "sci", "lat": num(r.get("Latitude")), "lon": lon,
+                "v": num(r.get("Concentration (microplastics/ km ²)")), "u": "particles/km²", "t": day.isoformat(),
+                "n": f"Hudson River, {site[0]}, Manhattan", "s": ds, "r": ref,
+                "f": {
+                    "Site": f"{r['Sample Name']} ({site[1].lower()} station)",
+                    "Sampling method": "Surface net tow; particles counted by stereo microscope following NOAA methods",
+                    "Mesh size": "Not reported in the data release",
+                    "Position recorded by": hudson_position(r.get("Coord_Type") or r.get("Coordinate Type")),
+                    "Position note": "Coordinates from an earlier sampling at this site" if borrowed else None,
+                    "Date note": f"Recorded as {fixed} in the {year} data file" if fixed else None,
+                    "Field note": note if note and not borrowed and not note.startswith("October") and len(note) < 160 else None,
+                },
+            })
+    hudson = [r for r in RECORDS if r["id"].startswith("hudson-")]
+    for code in HUDSON_SITES:
+        site = [r for r in hudson if r["f"]["Site"].startswith(code + " ")]
+        lat = sorted(r["lat"] for r in site)[len(site) // 2]
+        lon = sorted(r["lon"] for r in site)[len(site) // 2]
+        for r in site:
+            km = math.hypot((r["lat"] - lat) * 111.2, (r["lon"] - lon) * 111.2 * math.cos(math.radians(lat)))
+            if km > 1.5:
+                r["f"]["Position note"] = f"Recorded position is {km:.1f} km from this station’s other samples, as given in the data file"
+
+
 # ----------------------------------------------- geography (Natural Earth)
 
 def ring_contains(ring, x, y):
@@ -880,6 +961,7 @@ def main():
             print(f"  ! {fn.__name__} failed: {e}")
         print(f"  {fn.__name__[6:]}: {len(RECORDS) - before}")
     build_turkey()
+    build_hudson()
     RECORDS[:] = [r for r in RECORDS if r["v"] is not None]
     write()
     build_basemap()

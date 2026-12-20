@@ -55,7 +55,7 @@ const KOOI = 'https://doi.org/10.1016/j.watres.2021.117429';
 function align(r) {
   r.a = r.cf = null;
   const s = SLOPE[r.e];
-  if (!s) { r.a = r.v; return; }
+  if (!s || r.ds?.one) { r.a = r.v; return; }
   if (!(r.lo > 0)) return;
   const lo = Math.max(r.lo, ALIGN.lo), hi = r.hi || ALIGN.hi;
   if (hi <= lo) return;
@@ -92,7 +92,7 @@ const state = {
   all: [], visible: [], datasets: [], refs: [], cities: [],
   noaa: { mode: 'live', lastEdit: null, taken: null, count: 0 },
   f: { env: new Set(ENVS.map(e => e.key)), kind: new Set(KINDS.map(k => k.key)), level: new Set(LEVELS.map(l => l.c)), from: null, to: null, noYear: true },
-  aligned: true, basemap: 'vector', yearMin: 1970, yearMax: new Date().getFullYear(),
+  aligned: true, hiddenRegions: new Set(), basemap: 'vector', yearMin: 1970, yearMax: new Date().getFullYear(),
 };
 
 function fmtVal(v) {
@@ -312,6 +312,7 @@ async function load() {
   buildFilters();
   buildLegend();
   buildSources();
+  buildLayerMenu();
   applyFilters();
   $('loading').classList.add('done');
   setTimeout(() => $('loading').remove(), 600);
@@ -407,7 +408,19 @@ function buildLayerMenu() {
   const opts = [{ key: 'vector', label: 'Built-in (rivers & lakes)', sw: '#1d2124' }];
   if (tilesOk) for (const [k, t] of Object.entries(TILES)) opts.push({ key: k, label: t.label, sw: t.sw });
   $('layerMenu').innerHTML = opts.map(o => `<button role="menuitemradio" aria-checked="${o.key === state.basemap}" data-key="${o.key}"><span class="sw" style="background:${o.sw}"></span>${esc(o.label)}</button>`).join('')
-    + (tilesOk === false ? '<p>Street and satellite maps can’t load on this page. Open the map from its own folder or website to use them.</p>' : '');
+    + (tilesOk === false ? '<p>Street and satellite maps can’t load on this page. Open the map from its own folder or website to use them.</p>' : '')
+    + regionMenu();
+}
+
+function regionMenu() {
+  const regions = state.datasets.filter(d => d.rid);
+  if (!regions.length) return '';
+  return '<h4>Regional studies</h4>' + regions.map(d => {
+    const n = state.all.filter(r => r.ds === d).length;
+    return `<label class="check"><input type="checkbox" data-region="${esc(d.rid)}" ${state.hiddenRegions.has(d.rid) ? '' : 'checked'}><span>${esc(d.rlabel)}</span><small>${nf.format(n)}</small></label>
+      <button data-fly="${esc(d.rid)}">Zoom to ${esc(d.rlabel)}</button>
+      <p>${esc(d.org)}, ${esc(d.updated ? 'published ' + d.updated.slice(0, 4) : '')}. ${d.menuNote ? esc(d.menuNote) + ' See Data sources.' : ''}</p>`;
+  }).join('');
 }
 
 const LABEL_ZOOM = 5;
@@ -654,6 +667,7 @@ function popupHTML(list, i) {
 function alignNote(r) {
   if (!state.aligned || !(r.v > 0)) return '';
   const s = SLOPE[r.e];
+  if (r.ds?.one) return '<p class="note">This is the only study on the map reporting this environment in this unit, and all its samples used the same method, so they are compared as measured.</p>';
   if (!s) return '<p class="note">All Nurdle Patrol counts use the same 10-minute search, so they are compared as measured.</p>';
   if (r.cf == null) return '';
   const range = r.hi ? `${fmtVal(r.lo)}–${nf.format(r.hi)} µm` : `${fmtVal(r.lo)} µm and up (5,000 µm assumed as the upper limit)`;
@@ -708,7 +722,7 @@ map.on('mouseout movestart zoomstart', hideHover);
 function applyFilters() {
   const f = state.f;
   state.visible = state.all.filter(r =>
-    f.env.has(r.e) && f.kind.has(r.k) && f.level.has(r.c) &&
+    f.env.has(r.e) && f.kind.has(r.k) && f.level.has(r.c) && !(r.ds?.rid && state.hiddenRegions.has(r.ds.rid)) &&
     (r.y ? (f.from == null || r.y >= f.from) && (f.to == null || r.y <= f.to) : f.noYear));
   $('shownCount').textContent = nf.format(state.visible.length);
   $('totalCount').textContent = nf.format(state.all.length);
@@ -792,6 +806,7 @@ function buildSources() {
       <h4><span>${esc(d.name)}</span><small>${nf.format(counts.get(d) || 0)}</small></h4>
       <p>${esc(d.org)}${d.region ? ' · ' + esc(d.region) : ''}</p>
       ${d.noaa ? noaaLine : `<p>${d.updated ? 'Published or updated ' + esc(fmtDate(d.updated)) + ' · ' : ''}${esc(d.license)}</p>`}
+      ${d.note ? `<p>${esc(d.note)} <a href="${esc(d.noteUrl)}" target="_blank" rel="noopener">Riverkeeper’s post</a></p>` : ''}
       <p><a href="${esc(d.url)}" target="_blank" rel="noopener">Dataset page</a>${d.doi && d.doi !== d.url ? ` · <a href="${esc(d.doi)}" target="_blank" rel="noopener">Paper / DOI</a>` : ''}</p>
     </div>`).join('')
     + `<p class="src">Lake, river, sediment, soil and groundwater files were converted on ${state.built ? dayOf(Date.parse(state.built)) : 'the last build'} by <code>scripts/build_data.py</code>. Base map: Natural Earth (public domain).</p>`;
@@ -856,6 +871,19 @@ $('btnLayers').addEventListener('click', () => {
 $('layerMenu').addEventListener('click', e => {
   const b = e.target.closest('button[data-key]');
   if (b) setBasemap(b.dataset.key);
+  const fly = e.target.closest('button[data-fly]');
+  if (fly) {
+    const pts = state.all.filter(r => r.ds?.rid === fly.dataset.fly).map(r => [r.lat, r.lon]);
+    if (pts.length) map.flyToBounds(L.latLngBounds(pts).pad(0.6), { maxZoom: 14, duration: 0.8 });
+    $('layerMenu').hidden = true;
+    $('btnLayers').setAttribute('aria-expanded', false);
+  }
+});
+$('layerMenu').addEventListener('change', e => {
+  const id = e.target.dataset.region;
+  if (!id) return;
+  e.target.checked ? state.hiddenRegions.delete(id) : state.hiddenRegions.add(id);
+  applyFilters();
 });
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') { closePanels(); $('layerMenu').hidden = true; map.closePopup(); }
