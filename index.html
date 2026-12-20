@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microplastics map</title>
+<meta name="claude:search" content="An interactive dark world map of measured microplastic levels in oceans, beaches, lakes, rivers, sediments, soils and groundwater. Each colored marker is one sample; click it to see the concentration, polymer types, particle shapes, sampling method and the study or agency behind it. Filter by environment, year, source type and level, in the style of an air-quality monitoring map.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="map" aria-label="Map of microplastic samples"></div>
+
+<nav class="toolbar" aria-label="Map tools">
+  <div class="tgroup">
+    <button id="zoomIn" title="Zoom in" aria-label="Zoom in"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+    <button id="zoomOut" title="Zoom out" aria-label="Zoom out"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+  </div>
+  <button id="btnWorld" title="Show the whole world" aria-label="Show the whole world"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.6 2.6 2.6 14.4 0 17M12 3.5c-2.6 2.6-2.6 14.4 0 17"/></svg></button>
+  <button id="btnSearch" title="Search places" aria-label="Search places" aria-controls="searchPanel"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6"/><path d="M15 15l5 5"/></svg></button>
+  <button id="btnFilter" title="Filters" aria-label="Filters" aria-controls="filterPanel"><svg viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></svg></button>
+  <button id="btnSources" title="Data sources" aria-label="Data sources" aria-controls="sourcesPanel"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 12v6c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-6"/></svg></button>
+  <button id="btnLegend" class="only-small" title="Legend" aria-label="Show legend"><svg viewBox="0 0 24 24"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="5" cy="6" r="1.4"/><circle cx="5" cy="12" r="1.4"/><circle cx="5" cy="18" r="1.4"/></svg></button>
+  <button id="btnHelp" class="bottom" title="About this map" aria-label="About this map"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9.6 9.5a2.5 2.5 0 1 1 3.4 2.3c-.7.3-1 .8-1 1.5v.6M12 16.8v.2"/></svg></button>
+</nav>
+
+<div class="layers">
+  <button id="btnLayers" title="Base map" aria-label="Choose base map" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M12 4l9 4.5-9 4.5-9-4.5z"/><path d="M3 12.5l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5"/></svg></button>
+  <div id="layerMenu" class="menu" hidden></div>
+</div>
+
+<section id="searchPanel" class="panel" hidden aria-label="Search">
+  <header><h2>Search</h2><button class="close" aria-label="Close">×</button></header>
+  <input id="searchInput" type="search" placeholder="Lake, river, beach, region…" autocomplete="off">
+  <ul id="searchResults" class="results"></ul>
+</section>
+
+<section id="filterPanel" class="panel" hidden aria-label="Filters">
+  <header><h2>Filters</h2><button class="close" aria-label="Close">×</button></header>
+  <p class="shown"><b id="shownCount">0</b> of <span id="totalCount">0</span> samples shown</p>
+  <h3>Environment</h3>
+  <div id="envList" class="checks"></div>
+  <h3>Source type</h3>
+  <div id="kindList" class="checks"></div>
+  <h3>Sampling year</h3>
+  <div class="years">
+    <label>From <input id="yearFrom" type="number" inputmode="numeric"></label>
+    <label>To <input id="yearTo" type="number" inputmode="numeric"></label>
+  </div>
+  <label class="check"><input id="noYear" type="checkbox" checked> <span>Include samples with no date</span></label>
+  <button id="resetFilters" class="ghost">Reset filters</button>
+</section>
+
+<section id="sourcesPanel" class="panel wide" hidden aria-label="Data sources">
+  <header><h2>Data sources</h2><button class="close" aria-label="Close">×</button></header>
+  <div id="sourcesBody"></div>
+</section>
+
+<section id="helpPanel" class="panel wide" hidden aria-label="About this map">
+  <header><h2>About this map</h2><button class="close" aria-label="Close">×</button></header>
+  <p>Each marker is one measured sample of microplastics: plastic particles smaller than 5&nbsp;mm. Click a marker to see how much was found, which plastics they were, their shapes, how the sample was taken and who reported it.</p>
+  <h3>How to read the colors</h3>
+  <p>Studies count particles in different units (per cubic meter of water, per kilogram of soil or sediment, per liter of groundwater) and with different nets and filters, so a number from soil cannot be compared with one from the ocean. Each sample's color therefore ranks it against other samples from the <b>same environment and unit</b>, in five equal-sized groups. A red lake sample is among the top fifth of lake samples on this map.</p>
+  <h3>Marker shapes</h3>
+  <p>Diamonds are government monitoring (USGS data releases). Circles are peer-reviewed studies, compiled by NOAA or in published research datasets. Squares are citizen science, including the Nurdle Patrol pellet counts in NOAA's database.</p>
+  <h3>Caveats</h3>
+  <p>Smaller mesh sizes catch more particles, so studies that filter down to 20&nbsp;µm report far higher counts than net tows at 333&nbsp;µm. Check the size range in each popup before comparing two samples. Coverage reflects where scientists have sampled, not where plastic is absent.</p>
+</section>
+
+<aside id="legend" class="legend" aria-label="Legend">
+  <button class="close only-small" aria-label="Close legend">×</button>
+  <h2>Microplastic level</h2>
+  <p class="sub">rank within the same environment</p>
+  <ul id="levelList"></ul>
+  <h2 class="gap">Source type</h2>
+  <ul id="shapeList"></ul>
+</aside>
+
+<div id="status" class="status" role="status">Loading…</div>
+
+<div id="loading" class="loading" role="progressbar" aria-label="Loading data">
+  <div class="card">
+    <h1>Microplastics map</h1>
+    <ul id="loadSteps"></ul>
+    <div class="bar"><span id="loadBar"></span></div>
+  </div>
+</div>
+
+<div id="hover" class="hover" hidden></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

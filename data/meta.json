@@ -1,0 +1,1359 @@
+{
+ "built": "2026-12-20T03:47+00:00",
+ "datasets": [
+  {
+   "id": "lakes",
+   "name": "Global lake surface-water microplastics synthesis (87 studies)",
+   "short": "Global lake synthesis (Zenodo)",
+   "org": "Nankai University (Hu lab), compiled from 87 peer-reviewed studies",
+   "kind": "sci",
+   "url": "https://doi.org/10.5281/zenodo.24837452",
+   "doi": "https://doi.org/10.5281/zenodo.24837452",
+   "license": "CC BY 4.0",
+   "region": "Global lakes",
+   "updated": "2026-12-04"
+  },
+  {
+   "id": "soil",
+   "name": "A global dataset of soil microplastics (2005–2026)",
+   "short": "Global soil dataset (Zenodo)",
+   "org": "Wu, Su et al., compiled from peer-reviewed studies",
+   "kind": "sci",
+   "url": "https://doi.org/10.5281/zenodo.20806151",
+   "doi": "https://doi.org/10.5194/essd-2026-536",
+   "license": "CC BY 4.0",
+   "region": "Global soils, 49 countries",
+   "updated": "2026-06-23"
+  },
+  {
+   "id": "usgs-5748a29b",
+   "name": "Microplastics in 29 Great Lakes tributaries (2014-15)",
+   "short": "USGS · 29 Great Lakes tributaries",
+   "org": "U.S. Geological Survey",
+   "kind": "gov",
+   "url": "https://www.sciencebase.gov/catalog/item/5748a29be4b07e28b664dd62",
+   "license": "Public domain (U.S. Government)",
+   "region": "Great Lakes basin, USA",
+   "doi": "https://doi.org/10.5066/F7ZC80ZP",
+   "updated": "2026-04-24"
+  },
+  {
+   "id": "usgs-5f57e8b4",
+   "name": "Microplastics in the Delaware River, 2018",
+   "short": "USGS · Delaware River 2018",
+   "org": "U.S. Geological Survey",
+   "kind": "gov",
+   "url": "https://www.sciencebase.gov/catalog/item/5f57e8b482cea1f95a61a7c1",
+   "license": "Public domain (U.S. Government)",
+   "region": "Delaware River, USA",
+   "doi": "https://doi.org/10.5066/P9QVIVX3",
+   "updated": "2021-05-05"
+  },
+  {
+   "id": "usgs-6aa027f4",
+   "name": "Microplastics in Galveston Bay tributaries, Texas, 2020-2021",
+   "short": "USGS · Galveston Bay tributaries",
+   "org": "U.S. Geological Survey",
+   "kind": "gov",
+   "url": "https://www.sciencebase.gov/catalog/item/6aa027f41ba49bc7511509d7",
+   "license": "Public domain (U.S. Government)",
+   "region": "Galveston Bay, Texas, USA",
+   "doi": "https://doi.org/10.5066/P13GHXRE",
+   "updated": "2026-11-02"
+  },
+  {
+   "id": "usgs-5ea07ab2",
+   "name": "Microplastics data collected from streams in the northeastern United States, 2017-2018",
+   "short": "USGS · Northeastern US streams",
+   "org": "U.S. Geological Survey",
+   "kind": "gov",
+   "url": "https://www.sciencebase.gov/catalog/item/5ea07ab282cefae35a135323",
+   "license": "Public domain (U.S. Government)",
+   "region": "Northeastern USA",
+   "doi": "https://doi.org/10.5066/P9DT5N3N",
+   "updated": "2021-05-05"
+  },
+  {
+   "id": "usgs-640f569f",
+   "name": "Microplastics in the Alplaus Kill at Glenridge, NY (01355470), 2018-2019",
+   "short": "USGS · Alplaus Kill, NY",
+   "org": "U.S. Geological Survey",
+   "kind": "gov",
+   "url": "https://www.sciencebase.gov/catalog/item/640f569fd34e254fd352e1b3",
+   "license": "Public domain (U.S. Government)",
+   "region": "Alplaus Kill, New York, USA",
+   "doi": "https://doi.org/10.5066/P9677TSP",
+   "updated": "2023-12-13"
+  },
+  {
+   "id": "usgs-5cb0d7bf",
+   "name": "Microplastics in the water column and sediment in Milwaukee-Area streams, the Milwaukee Harbor, and Lake Michigan, 2016",
+   "short": "USGS · Milwaukee streams, harbor & Lake Michigan",
+   "org": "U.S. Geological Survey",
+   "kind": "gov",
+   "url": "https://www.sciencebase.gov/catalog/item/5cb0d7bfe4b0c3b0065741b0",
+   "license": "Public domain (U.S. Government)",
+   "region": "Milwaukee, Wisconsin, USA",
+   "doi": "https://doi.org/10.5066/P9FM835B",
+   "updated": "2023-05-09"
+  },
+  {
+   "id": "usgs-5d4203c6",
+   "name": "Microplastics in the surficial benthic sediment from Lake Michigan and Lake Erie, 2013 and 2014",
+   "short": "USGS · Lake Michigan & Lake Erie sediment",
+   "org": "U.S. Geological Survey",
+   "kind": "gov",
+   "url": "https://www.sciencebase.gov/catalog/item/5d4203c6e4b01d82ce8da886",
+   "license": "Public domain (U.S. Government)",
+   "region": "Lake Michigan and Lake Erie",
+   "doi": "https://doi.org/10.5066/P9WJUODZ",
+   "updated": "2020-12-08"
+  },
+  {
+   "id": "usgs-6835f288",
+   "name": "Surface water microplastics concentrations and characteristics from inland lakes in Minnesota, 2023: Version 1",
+   "short": "USGS · Minnesota inland lakes 2023",
+   "org": "U.S. Geological Survey",
+   "kind": "gov",
+   "url": "https://www.sciencebase.gov/catalog/item/6835f288d4be024d4d218c8b",
+   "license": "Public domain (U.S. Government)",
+   "region": "Minnesota, USA",
+   "doi": "https://doi.org/10.5066/P13GVQ4T",
+   "updated": "2026-01-05"
+  },
+  {
+   "id": "usgs-58e7d00a",
+   "name": "Data release for microplastics in water, sediment, fish, and mussels in the St. Croix National Scenic Riverway and Mississippi National River and Recreation Area, Wisconsin and Minnesota, 2015",
+   "short": "USGS · St. Croix & Mississippi rivers 2015",
+   "org": "U.S. Geological Survey",
+   "kind": "gov",
+   "url": "https://www.sciencebase.gov/catalog/item/58e7d00ae4b09da6799c0f8a",
+   "license": "Public domain (U.S. Government)",
+   "region": "Minnesota & Wisconsin, USA",
+   "doi": "https://doi.org/10.5066/F7HT2MJX",
+   "updated": "2021-05-05"
+  },
+  {
+   "id": "usgs-6a0ddd9f",
+   "name": "Microplastics data collected from the Missouri River alluvial aquifer and surface water sites near Independence and Columbia, Missouri during 2025",
+   "short": "USGS · Missouri River alluvial aquifer 2025",
+   "org": "U.S. Geological Survey",
+   "kind": "gov",
+   "url": "https://www.sciencebase.gov/catalog/item/6a0ddd9fb66b016aadaa781b",
+   "license": "Public domain (U.S. Government)",
+   "region": "Missouri, USA",
+   "doi": "https://doi.org/10.5066/P1M63KNQ",
+   "updated": "2026-10-02"
+  },
+  {
+   "id": "turkey",
+   "name": "Riverine microplastics in 10 Turkish Aegean and Mediterranean drainage basins (2025)",
+   "short": "Gedik et al. 2026 (Zenodo)",
+   "org": "Recep Tayyip Erdoğan University and partners",
+   "kind": "sci",
+   "url": "https://doi.org/10.5281/zenodo.25364583",
+   "doi": "https://doi.org/10.5281/zenodo.25364583",
+   "license": "CC BY 4.0",
+   "region": "Türkiye",
+   "updated": "2026-12-18"
+  }
+ ],
+ "refs": [
+  {
+   "t": "Microplastics in Abiotic Compartments of a Hypersaline Lacustrine Ecosystem"
+  },
+  {
+   "t": "Occurrence of microplastic in the water of different types of aquaculture ponds in an important lakeside freshwater aquaculture area of China"
+  },
+  {
+   "t": "Source or sink role of an urban lake for microplastics from Guangdong-Hong Kong-Macao greater bay area, China"
+  },
+  {
+   "t": "Spatial and temporal distributions of microplastics and their macroscopic relationship with algal blooms in Chaohu Lake, China"
+  },
+  {
+   "t": "The human connection: First evidence of microplastics in remote high mountain lakes of Sierra Nevada, Spain"
+  },
+  {
+   "t": "First evaluation of microplastic pollution in the surface waters of the Van Bay from Van Lake, Turkey"
+  },
+  {
+   "t": "First evidence of microplastic contamination in the freshwater of Lake Guaiba, Porto Alegre, Brazil"
+  },
+  {
+   "t": "Historical and current occurrence of microplastics in water and sediment of a Finnish lake affected by WWTP effluents"
+  },
+  {
+   "t": "Litter per liter-Lakes' morphology and shoreline urbanization index as factors of microplastic pollution: Study of 30 lakes in NE Poland"
+  },
+  {
+   "t": "Distribution and changes in microplastics in Taihu Lake and cyanobacterial blooms formed by the aggregation of Microcystis colonies"
+  },
+  {
+   "t": "Distribution and sedimentation of microplastics in Taihu Lake"
+  },
+  {
+   "t": "Microplastics in Taihu Lake, China"
+  },
+  {
+   "t": "Abundance and characteristics of microplastics in major urban lakes of Dhaka, Bangladesh"
+  },
+  {
+   "t": "Microplastics in a Remote Lake Basin of the Tibetan Plateau: Impacts of Atmospheric Transport and Glacial Melting"
+  },
+  {
+   "t": "Microplastics in Flathead Lake, a large oligotrophic mountain lake in the USA"
+  },
+  {
+   "t": "Microplastics in Sediment and Surface Water of West Dongting Lake and South Dongting Lake: Abundance, Source and Composition"
+  },
+  {
+   "t": "Microplastics in surface waters of Dongting Lake and Hong Lake, China"
+  },
+  {
+   "t": "Microplastics in surface water of Laguna de Bay: first documented evidence on the largest lake in the Philippines"
+  },
+  {
+   "t": "Microplastics in the surface water of Wuliangsuhai Lake, northern China"
+  },
+  {
+   "t": "Distribution Characteristics and Source Analysis of Microplastics in Urban Freshwater Lakes: A Case Study in Songshan Lake of Dongguan, China"
+  },
+  {
+   "t": "Results for Microplastics in Indian Brackish Water Lagoon: Occurrence and Distribution in the Chilika Lake"
+  },
+  {
+   "t": "Microplastic pollution in urban Lake Phewa, Nepal: the first report on abundance and composition in surface water of lake in different seasons"
+  },
+  {
+   "t": "Microplastic distribution and migration in soil, water and sediments in Caohai Lake under the different hydrological periods, Southwest China."
+  },
+  {
+   "t": "Distribution and characteristics of microplastics and phthalate esters from a freshwater lake system in Lesser Himalayas"
+  },
+  {
+   "t": "Occurrence and Spatial Distribution of Microplastics in the Surface Waters of Lake Naivasha, Kenya"
+  },
+  {
+   "t": "Occurrence Characteristics of Microplastics in Baiyangdian Lake Water and Sediments"
+  },
+  {
+   "t": "First Report of Occurrence, Distribution, and Characterization of Macro- and Microplastics in the Freshwater: a Case Study on Sarab Niloofar Lake, Kermanshah, Iran"
+  },
+  {
+   "t": "First report on microplastics contamination in a meteorite impact Crater Lake from India"
+  },
+  {
+   "t": "Identification, Abundance, and Distribution of Microplastics in Surface Water Collected from Luruaco Lake, Low Basin Magdalena River, Colombia"
+  },
+  {
+   "t": "Plastic driven pollution in Pakistan: the first evidence of environmental exposure to microplastic in sediments and water of Rawal Lake"
+  },
+  {
+   "t": "Microplastics in Qinghai-Tibet Plateau and Yunnan-Guizhou Plateau lakes, China"
+  },
+  {
+   "t": "Characterization of microplastics and its pollution load index in freshwater Kumaraswamy Lake of Coimbatore, India"
+  },
+  {
+   "t": "Distribution and migration characteristics of microplastics in farmland soils, surface water and sediments in Caohai Lake, southwestern plateau of China"
+  },
+  {
+   "t": "Detection in influx sources and estimation of microplastics abundance in surface waters of Rawal Lake, Pakistan"
+  },
+  {
+   "t": "Microplastic pollution characteristic in surface water and freshwater fish of Gehu Lake, China"
+  },
+  {
+   "t": "Microplastics in a dam lake in Turkey: type, mesh size effect, and bacterial biofilm communities"
+  },
+  {
+   "t": "Microplastic concentrations, size distribution, and polymer types in the surface waters of a northern European lake"
+  },
+  {
+   "t": "Microplastic pollution in lakes and lake shoreline sediments – A case study on Lake Bolsena and Lake Chiusi (central Italy)"
+  },
+  {
+   "t": "Occurrence, distribution and risk assessment of microplastics and polycyclic aromatic hydrocarbons in East lake, Hubei, China"
+  },
+  {
+   "t": "Distribution, abundance and spatial variability of microplastic pollution on the surface of Lake Superior"
+  },
+  {
+   "t": "Distribution and abundance of microplastics in the water column of Vembanad Lake–A Ramsar site in Kerala, India"
+  },
+  {
+   "t": "Microplastics as an emerging threat to the freshwater ecosystems of Veeranam lake in south India: A multidimensional approach"
+  },
+  {
+   "t": "Microplastic pollution in surface water of Lake Victoria"
+  },
+  {
+   "t": "Seasonal variations in the abundance and distribution of microplastic particles in the surface waters of a Southern Indian Lake"
+  },
+  {
+   "t": "First evidence of microplastics in nine lakes across Patagonia (South America)"
+  },
+  {
+   "t": "Spatial and vertical distribution of microplastics and their ecological risk in an Indian freshwater lake ecosystem"
+  },
+  {
+   "t": "Microplastic pollution in Kolavai Lake, Tamil Nadu, India: quantification of plankton-sized microplastics in the surface water of lake"
+  },
+  {
+   "t": "Abundance of microplastics in urban lakes of Chennai, India and their possible health risks"
+  },
+  {
+   "t": "Quantification of microplastic in Red Hills Lake of Chennai city, Tamil Nadu, India"
+  },
+  {
+   "t": "Distribution, composition and ecological risks of microplastics in surface water of the Dianshan Lake"
+  },
+  {
+   "t": "Spatial and temporal distribution characteristics of microplastics in surface water of typical shallow lake in the middle and lower reaches of Yangtze River: A case study of Lake Baoan, Hubei Province"
+  },
+  {
+   "t": "Microplastics in surface water of a typical urban lake: A case study from Nanhu Lake, Yueyang City"
+  },
+  {
+   "t": "Microplastics in subsurface water and zooplankton from eight lakes in British Columbia"
+  },
+  {
+   "t": "Abundance and Its Distribution Characteristics of Microplastics in Cihu Lake"
+  },
+  {
+   "t": "Study on the characteristics of microplastic pollution in the waters of Nansi Lake (Chinese)"
+  },
+  {
+   "t": "Microplastic and Fibre Contamination in a Remote Mountain Lake in Switzerland"
+  },
+  {
+   "t": "Pollution by macro- and microplastic of large lacustrine ecosystems in Eastern Asia"
+  },
+  {
+   "t": "Microplastics integrating the zooplanktonic fraction in a saline lake of Argentina: influence of water management"
+  },
+  {
+   "t": "Microplastic Pollution in Surface Water of Urban Lakes in Changsha, China"
+  },
+  {
+   "t": "Plastic debris in lakes and reservoirs"
+  },
+  {
+   "t": "Horizontal and vertical distribution of microplastics in Gehu Lake, China"
+  },
+  {
+   "t": "Lake-wide assessment of microplastics in the surface waters of Lake Baikal, Siberia"
+  },
+  {
+   "t": "Microplastics distribution and possible ingestion by fish in lacustrine waters (Lake Bracciano, Italy)"
+  },
+  {
+   "t": "Microplastics in surface waters and sediments of the Three Gorges Reservoir, China"
+  },
+  {
+   "t": "Vertical Distribution of Microplastics in the Water Column and Surficial Sediment from the Milwaukee River Basin to Lake Michigan"
+  },
+  {
+   "t": "High levels of pelagic plastic pollution within the surface waters of Lakes Erie and Ontario"
+  },
+  {
+   "t": "Microplastic contamination in Lake Winnipeg, Canada"
+  },
+  {
+   "t": "Microplastic pollution in the surface waters of the Laurentian Great Lakes"
+  },
+  {
+   "t": "sources and distribution of microplastics in China's largest inland lake – Qinghai Lake"
+  },
+  {
+   "t": "Pelagic plastic pollution within the surface waters of Lake Michigan, USA"
+  },
+  {
+   "t": "Plastic pollution in Swiss surface waters: nature and concentrations, interaction with pollutants"
+  },
+  {
+   "t": "High-levels of microplastic pollution in a large, remote, mountain lake"
+  },
+  {
+   "t": "Pollution due to plastics and microplastics in Lake Geneva and in the Mediterranean Sea"
+  },
+  {
+   "t": "Quantification and Characterization of Microplastics in Kanke Lake, a Freshwater System of Ranchi, Jharkhand, India"
+  },
+  {
+   "t": "Microplastics pollution in inland freshwaters of China: A case study in urban surface waters of Wuhan, China"
+  },
+  {
+   "t": "Spatial distribution of microplastics pollution in sediments and surface waters of the Aras River and reservoir: An international river in Northwestern Iran"
+  },
+  {
+   "t": "Spatial distribution of microplastics in volcanic lake water and sediments: Relationships with depth and sediment grain size"
+  },
+  {
+   "t": "Huge quantities of microplastics are “hidden” in the sediment of China's largest urban lake—Tangxun Lake"
+  },
+  {
+   "t": "The Fate of Microplastics in Rural Headwater Lake Catchments"
+  },
+  {
+   "t": "Distribution and Modeled Transport of Plastic Pollution in the Great Lakes, the World's Largest Freshwater Resource"
+  },
+  {
+   "t": "Microplastic pollution in the surface waters of Italian Subalpine Lakes"
+  },
+  {
+   "t": "Review of microplastics in lakes: sources, distribution characteristics, and environmental effects"
+  },
+  {
+   "t": "Effects of lakeshore landcover types and environmental factors on microplastic distribution in lakes on the Inner Mongolia Plateau, China"
+  },
+  {
+   "t": "Microplastic pollution in surface water and sediments of Qinghai-Tibet Plateau: Current status and causes"
+  },
+  {
+   "t": "Pollution status of microplastics in the freshwater environment of China: a mini review"
+  },
+  {
+   "t": "Microplastic pollution in streams spanning an urbanisation gradient"
+  },
+  {
+   "t": "Microplastics monitoring in freshwater systems: A review of global efforts, knowledge gaps, and research priorities"
+  },
+  {
+   "t": "Wang et al. (2024). A case on source to soil to solutions: Distribution characteristics of microplastics in farmland soil of the largest vegetable base in Northwest China. Science of the Total Environment."
+  },
+  {
+   "t": "Liu et al. (2018). Microplastic and mesoplastic pollution in farmland soils in suburbs of Shanghai, China. Environmental Pollution."
+  },
+  {
+   "t": "Ding et al. (2020). The occurrence and distribution characteristics of microplastics in the agricultural soils of Shaanxi Province, in north-western China. Science of the Total Environment."
+  },
+  {
+   "t": "Huang et al. (2020). Abundance and distribution characteristics of microplastic in plateau cultivated land of Yunnan Province, China. Environmental Science and Pollution Research."
+  },
+  {
+   "t": "Zhou et.al (2019). Characterization of microplastics and the association of heavy metals with microplastics in suburban soil of central China. Science of the Total Environment."
+  },
+  {
+   "t": "Zhang et al. (2019). Distribution of low-density microplastics in the mollisol farmlands of northeast China. Science of the Total Environment."
+  },
+  {
+   "t": "Yu et al. (2021). Distribution characteristics of microplastics in agricultural soils from the largest vegetable production base in China. Science of the Total Environment\t."
+  },
+  {
+   "t": "Chen et al. (2020). Microplastic pollution in vegetable farmlands of suburb Wuhan,central China. Environmental Pollution."
+  },
+  {
+   "t": "He et al. (2023). Identification of factors influencing the microplastic distribution in agricultural soil on Hainan Island. Science of the Total Environment."
+  },
+  {
+   "t": "Zhou et al. (2020). Microplastics in agricultural soils on the coastal plain of Hangzhou Bay, east China: Multiple sources other than plastic mulching film. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Zhou et al. (2023). Microplastics in agricultural soils on the coastal plain: Spatial characteristics, influencing factors and sources. Science of the Total Environment."
+  },
+  {
+   "t": "Miao et al. (2024). Microplastics occurrence and distribution characteristics in mulched agricultural soils of Guizhou province. Scientific Reports."
+  },
+  {
+   "t": "Liu et al. (2022). Microplastics pollution in the soils of various land-use types along Sheshui River basin of Central China. Science of the Total Environment."
+  },
+  {
+   "t": "Bi et al. (2023). Occurrence and distribution of microplastics in coastal plain soils under three land-use types. Science of the Total Environment."
+  },
+  {
+   "t": "Jia et al. (2024). Occurrence characteristics and risk assessment of microplastics in agricultural soils in the loess hilly gully area of Yan’ an, China. Science of the Total Environment."
+  },
+  {
+   "t": "Li et al. (2022). Occurrence status of microplastics in main agricultural areas of Xinjiang Uygur Autonomous Region, China. Science of the Total Environment."
+  },
+  {
+   "t": "Yuan et al. (2022). Environmental fate of microplastics in the world’s third-largest river: Basin-wide investigation and microplastic community analysis. Water Research."
+  },
+  {
+   "t": "Feng et al. (2021). The occurrence of microplastics in farmland and grassland soils in the Qinghai-Tibet plateau: Different land use and mulching time in facility agriculture. Environmental Pollution."
+  },
+  {
+   "t": "Zhang et al. (2022). Land-use patterns determine the distribution of soil microplastics in typical agricultural areas on the eastern Qinghai-Tibetan Plateau. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Jiang et al. (2022). Seasonal variations and feedback from microplastics and cadmium on soil organisms in agricultural fields. Environment International."
+  },
+  {
+   "t": "Lang et al. (2022). The occurrence and effect of altitude on microplastics distribution in agricultural soils of Qinghai Province, northwest China. Science of the Total Environment."
+  },
+  {
+   "t": "Wang et al. (2021). Distinct microplastic distributions in soils of different land-use types: A case study of Chinese farmlands. Environmental Pollution."
+  },
+  {
+   "t": "Kim et al. (2021). Abundance and characteristics of microplastics in soils with different agricultural practices: Importance of sources with internal origin and environmental fate. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Huerta Lwanga, E. et al. (2017). Field evidence for transfer of plastic debris along a terrestrial food chain. Scientific Reports\t."
+  },
+  {
+   "t": "Arevalo-Hernandez et al. (2025). A Method for the Extraction and Analysis of Microplastics from Tropical Agricultural Soils in Southeastern Brazil. Soil Systems."
+  },
+  {
+   "t": "Liu et al. (2023). A Method to Replace NaCl as a Flotation Solution for Extracting MPs in Soil: A Case Study of the Jiaxing Agricultural Soil from China. Bulletin of Environmental Contamination and Toxicology."
+  },
+  {
+   "t": "Feng et al. (2024). A multivariate analysis of microplastics in soils along the headwaters of Yangtze river on the Tibetan Plateau. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Yang et al. (2022). A neglected transport of plastic debris to cities from farmland in remote arid regions. Science of the Total Environment."
+  },
+  {
+   "t": "Islam et al. (2024). Abundance, Source Apportionment, and Surface Characteristics of Microplastics in Agricultural Soil in a Flood-Prone Area of Central Bangladesh. Water,Air&Soil Pollution."
+  },
+  {
+   "t": "Khan et al. (2023). Abundance, spatial distribution, and characteristics of microplastics in agricultural soils and their relationship with contributing factors. Journal of Environmental Management."
+  },
+  {
+   "t": "Liu et al. (2024). Accumulation characteristics and source analysis of microplastics derived traffic of soil in the Tibetan Plateau. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Karwadiya, J., et al. (2025). Agronomic practices and road proximity drive plastic pollution in agricultural soils: Insights from Bihar, India on weathering, elemental association, and ecological risk. Environmental Pollution."
+  },
+  {
+   "t": "Kakade et al. (2025). An integrated evaluation of potentially toxic elements and microplastics in the highland soils of the northeastern Qinghai-Tibetan Plateau. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Kundu et al. (2021). Analysis of Macro- and Microplastics in Riverine, Riverbanks, and Irrigated Farms in Arusha, Tanzania. Archives of Environmental Contamination and Toxicology."
+  },
+  {
+   "t": "Feng et al. (2020). Analysis of microplastics in a remote region of the Tibetan Plateau: Implications for natural environmental response to human activities. Science of the Total Environment."
+  },
+  {
+   "t": "Feng et al. (2023). Analysis of microplastics in soils on the high-altitude area of the Tibetan Plateau: Multiple environmental factors. Science of the Total Environment."
+  },
+  {
+   "t": "Ai et al. (2023). Application of hyperspectral and deep learning in farmland soil microplastic detection. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Borah et al. (2024). Assessment of microplastic and heavy metal pollution in agricultural soils of Ernakulam District, Kerala, India. Environmental Monitoring And Assessment."
+  },
+  {
+   "t": "Surya Singh et al. (2023). Assessment of microplastic pollution in agricultural soil of Bhopal, Central India. Journal of Material Cycles and Waste Management."
+  },
+  {
+   "t": "Arévalo-Hernández et al. (2025). Assessment of Soil Microplastics and Their Relation to Soil and Terrain Attributes Under Different Land Uses. AgriEngineering."
+  },
+  {
+   "t": "Lohani et al. (2025). Baseline assessment of microplastic contamination\nin agricultural soils from the coastal stretches of Karnataka and Goa, Southwestern India. Environmental Monitoring And Assessment."
+  },
+  {
+   "t": "Ye et al. (2024). Characteristics of Microplastic Pollution in Agricultural Soils in Xiangtan, China. Sustainability."
+  },
+  {
+   "t": "Li et al. (2024). Characteristics of microplastics and their abundance impacts on microbial structure and function in agricultural soils of remote areas in west China. Environmental Pollution."
+  },
+  {
+   "t": "Kang et al. (2024). Characteristics of soil microplastics and ecological risks in the Qilian Mountains region, Northeast Tibetan Plateau. Environmental Pollution."
+  },
+  {
+   "t": "Fu et al. (2024). Combined pollution and soil microbial effect of pesticides and microplastics in greenhouse soil of suburban Tianjin, Northern China. Environmental Pollution."
+  },
+  {
+   "t": "Chia, R.W. et al. (2022). Comparison of Microplastic Characteristics in Mulched and Greenhouse Soils of a Major Agriculture Area, Korea. Journal of Polymers and the Environment."
+  },
+  {
+   "t": "Zhou et al. (2024). Considering microplastic characteristics in ecological risk assessment: A case study for China. Journal of Hazardous Materials\t."
+  },
+  {
+   "t": "Billings et al. (2023). Co-occurrence of macroplastics, microplastics, and legacy and emerging plasticisers in UK soils. Science of the Total Environment."
+  },
+  {
+   "t": "Li et al. (2023). Distinct soil microplastic distributions under various farmland-use types around Urumqi, China. Science of the Total Environment."
+  },
+  {
+   "t": "Liang et al. (2023). Distribution and Characteristics of Microplastics in Agricultural Soils around Gehu Lake, China. Water Air Soil Pollut."
+  },
+  {
+   "t": "Cao et al. (2023). Distribution characteristics and correlation of macro- and microplastics under long-term plastic mulching in northwest China. Soil & Tillage Research."
+  },
+  {
+   "t": "José E. Celis et al. (2024). Distribution of Microplastics in an Urban Soil: The Case of a Medium-Sized City in the Central Valley of Chile. Polish Journal of Environmental Studies."
+  },
+  {
+   "t": "Guo et al. (2024). Distribution of microplastics in the soils of a petrochemical industrial region in China: Ecological and Human Health Risks. Environ Geochem Health."
+  },
+  {
+   "t": "Karthika et al. (2024). Distribution pattern and risk assessment of microplastics contamination in different agricultural systems. International Journal of Environmental Analytical Chemistry."
+  },
+  {
+   "t": "Shi et al. (2024). Distribution, characteristics, and ecological risks of microplastics in the Hongyingzi sorghum production base in China. Environmental Pollution."
+  },
+  {
+   "t": "Yu et al. (2025). Distribution, sources and multi-dimensional environmental risk assessment of microplastics in soils and groundwater along the middle and lower reaches of the Yellow river. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Feng et al. (2025). Driving factors and sources of microplastics in soils in the Yellow River source area. Environmental Pollution\t."
+  },
+  {
+   "t": "Dai et al. (2024). Driving factors of the distribution of microplastics in the surface soil of the typical uninhabited and habited areas in the Qinghai–Tibet plateau, China. Environmental Pollution\t."
+  },
+  {
+   "t": "Liu et al. (2023). Effects of irrigation on the fate of microplastics in typical agricultural soil and freshwater environments in the upper irrigation area of the Yellow River. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Qiu et al. (2023). Effects of land use on the distribution of soil microplastics in the Lihe River watershed, China. Chemosphere."
+  },
+  {
+   "t": "Feng et al. (2023). Effects of multiple environmental factors and land use patterns on microplastic distribution in the topsoil of the Qinghai and Sichuan provinces of China. Journal of Environmental Chemical Engineering."
+  },
+  {
+   "t": "Zhang et al. (2024). Effects of soil properties and land use patterns on the distribution of microplastics: A case study in southwest China. Journal of Environmental Management."
+  },
+  {
+   "t": "Amato-Lourenço et al. (2025). Environmental factors influence airborne microplastic deposition in the soil of urban allotment gardens. Environmental Pollution."
+  },
+  {
+   "t": "Setyobudi et al. (2024). Presence of Microplastics in Water, Soil, Organic Fertilizer, and Potato Plants on Potato Plantations. Environmental Quality Management."
+  },
+  {
+   "t": "Yang et al. (2024). Evaluation of niche, diversity, and risks of microplastics in farmland soils of different rocky desertification areas. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Sharmin et al. (2024). Exploring Microplastic Distribution in Agricultural Soils and Health Risk Evaluation. Water Air Soil Pollut."
+  },
+  {
+   "t": "Zhang et al. (2021). Exploring the Occurrence Characteristics of Microplastics in Typical Maize Farmland Soils With Long-Term Plastic Film Mulching in Northern China. Frontiers in Marine Science."
+  },
+  {
+   "t": "Bhavsar et al. (2024). Extraction and Analysis of Microplastics in the Soil of Diamond City, Surat (Gujarat, India): Ecological Risk, Pollution Indices, and Greenness Evaluation. ACS Agricultural Science & Technology."
+  },
+  {
+   "t": "Chia Min Ho et al. (2025). Extraction and Characterization of Microplastics in Soil: A Case Study from the Hetao Irrigation District. Water."
+  },
+  {
+   "t": "Lin et al. (2024). Health assessment based on exposure to microplastics in tropical agricultural soil. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Zhuang et al. (2025). Impact of land-use patterns on soil microplastics: Distribution characteristics and driving factors in southern China's Pearl River Delta. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Tanveer Ahmad et al. (2024). Impact of Microplastic on Roadside Vegetable Cultivation: A Case Study of Agricultural Farmland. Polish Journal of Environmental Studies."
+  },
+  {
+   "t": "Wang et al. (2022). Investigation of microplastic pollution on paddy fields in Xiangtan City, Southern China. Environmental Science and Pollution Research."
+  },
+  {
+   "t": "Ihezukwu et al. (2025). Machine learning-driven analysis of soil microplastic distribution in the Bang Pakong Watershed, Thailand. Environmental Pollution."
+  },
+  {
+   "t": "Zhang et al. (2025). Macro- and micro-plastic accumulation in soils under different intensive farming systems: A case study in Quzhou county, the North China Plain. Environmental Pollution."
+  },
+  {
+   "t": "Berenstein et al. (2024). Macro, meso, micro and nanoplastics in horticultural soils in Argentina: Abundance, size distribution and fragmentation mechanism. Science of the Total Environment."
+  },
+  {
+   "t": "Salehi et al. (2023). Micro- and Mesoplastics in Farmlands with Different Irrigation Water Sources. Water Air Soil Pollut."
+  },
+  {
+   "t": "Mozaffarghadirli et al. (2024). Microplastic abundance and heavy metal contamination in agricultural soil with the wastewater treatment plants effluent; Tehran, Iran. Environmental Earth Sciences."
+  },
+  {
+   "t": "Tunali et al. (2022). Microplastic Abundance in Human-Influenced Soils in Recreational, Residential, and Industrial Areas. Water Air Soil Pollut."
+  },
+  {
+   "t": "Zhang et al. (2023). Microplastic Accumulation in Agricultural Soils with Different Mulching Histories in Xinjiang, China. Sustainability."
+  },
+  {
+   "t": "Ashwathi et al. (2025). Microplastic and trace element contamination in coastal agricultural soils of southern India: a comparative risk assessment of mulched and unmulched fields. Environmental Geochemistry and Health."
+  },
+  {
+   "t": "Yang et al. (2022). Microplastic characteristic in the soil across the Tibetan Plateau. Science of the Total Environment."
+  },
+  {
+   "t": "Li et al. (2022). Microplastic Contamination in Urban, Farmland and Desert Environments along a Highway in Southern Xinjiang, China. International Journal of Environmental Research and Public Health."
+  },
+  {
+   "t": "Hasan et al. (2022). Microplastic contamination of coastal hill soils: Perspective of Rohingya Refugee camps in Bangladesh. Soil and Sediment Contamination: An International Journal."
+  },
+  {
+   "t": "Nematollahi et al. (2022). Microplastic occurrence in urban and industrial soils of Ahvaz metropolis: a city with a sustained record of air pollution. Science of the Total Environment."
+  },
+  {
+   "t": "Muedas et al. (2025). Microplastic Pollution in Agricultural Soils of Lima, Peru. Water Air Soil Pollut."
+  },
+  {
+   "t": "Liu et al. (2022). Microplastic pollution in urban green-belt soil in Shihezi City, China. Environmental Science and Pollution Research."
+  },
+  {
+   "t": "Rezaei et al. (2022). Microplastics in agricultural soils from a semi-arid region and their transport by wind erosion. Environmental Research."
+  },
+  {
+   "t": "Mokhtarzadeh et al.\t (2022). Microplastics in industrial and urban areas in South-West Iran. International Journal of Environmental Science and Technology."
+  },
+  {
+   "t": "Zhou et al. (2023). Microplastics in plateau agricultural areas: Spatial changes reveal their source and distribution characteristics. Environmental Pollution."
+  },
+  {
+   "t": "Huang et al. (2025). Microplastics in the Amur tiger’s habitat: Occurrence, characteristics, and risk assessment. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Zhang et al. (2025). Microplastics in the Typical Mulched Farmland of Sichuan Province: Characteristics That Vary Across Farming Scales and the Risk Significantly Contributed by Priority Polymers. Sustainability."
+  },
+  {
+   "t": "Zhou et al. (2022). Microplastics in urban soils of Nanjing in eastern China. Chemosphere\t."
+  },
+  {
+   "t": "Klaus et al. (2024). Microplastics in vineyard soils: First insights from plastic-intensive viticulture systems. Science of the Total Environment."
+  },
+  {
+   "t": "Ju et al. (2025). Microplastics influence nutrient content and quality of salt-affected agricultural soil under plastic mulch. Environmental Research."
+  },
+  {
+   "t": "Du et al. (2023). Microplastics may act as a vector for potentially hazardous metals in rural soils in Xiamen, China. Journal of Soils and Sediments\t."
+  },
+  {
+   "t": "Corradini et al. (2021). Microplastics occurrence and frequency in soils under different land uses on a regional scale. Science of the Total Environment."
+  },
+  {
+   "t": "Amirhosseini et al.\t (2023). Microplastics pollution in rice fields: a case study of Pir Bazar rural district of Gilan, Iran. Environ Monit Assess."
+  },
+  {
+   "t": "Zhang et al. (2022). Microplastics trapped in soil aggregates of different land-use types. Environmental Pollution."
+  },
+  {
+   "t": "Cheng et al. (2024). Migration characteristics of microplastics in riparian soils and groundwater. Environmental Monitoring and Assessment."
+  },
+  {
+   "t": "Du et al. (2025). Multidimensional characterization of microplastic pollution in subtropical urban soils: Combining geospatial analysis and polymer risk indexing. Journal of Hazardous Materials\t."
+  },
+  {
+   "t": "Li et al. (2023). New insights into the distribution, potential source and risk of microplastics in Qinghai-Tibet Plateau. Environment International."
+  },
+  {
+   "t": "Zhang et al. (2022). Occurrence of Microplastics from Plastic Fragments in Cultivated Soil of Sichuan Province: The Key Controls. Water."
+  },
+  {
+   "t": "Pan et al. (2023). Occurrence of microplastics in agricultural soils in ecologically fragile areas of China. Science of The Total Environment."
+  },
+  {
+   "t": "Qi et al. (2023). Occurrence and characteristics of microplastics in soils from greenhouse and open-field cultivation using plastic mulch film. Science of the Total Environment."
+  },
+  {
+   "t": "Corradini et al. (2019). Evidence of microplastic accumulation in agricultural soils from sewage sludge disposal. Science of the Total Environment."
+  },
+  {
+   "t": "Bigalke et al. (2018). Microplastics in Swiss Floodplain Soils\t. Environmental Science & Technology."
+  },
+  {
+   "t": "Crossman et al. (2020). Transfer and transport of microplastics from biosolids to agricultural soils and the wider environment. Science of the Total Environment."
+  },
+  {
+   "t": "Perfetti-Bolaño et al. (2022). Occurrence and Distribution of Microplastics in Soils and Intertidal Sediments at Fildes Bay, Maritime Antarctica. Frontiers in Marine Science."
+  },
+  {
+   "t": "Katsumi et al. (2021). Accumulation of microcapsules derived from coated fertilizer in paddy fields. Chemosphere\t."
+  },
+  {
+   "t": "Ren et al. (2021). Contribution of mulch film to microplastics in agricultural soil and surface water in China. Environmental Pollution."
+  },
+  {
+   "t": "Vinoth Kumar M, Merline Sheela A (2021). Effect of plastic film mulching on the distribution of plastic residues in agricultural fields. Chemosphere."
+  },
+  {
+   "t": "Meng et al. (2020). Effects of plastic mulching on the accumulation and distribution of macro and micro plastics in soils of two farming systems in Northwest China. PeerJ."
+  },
+  {
+   "t": "SA’ADU et al. (2022). Greenhouse farming as a source of macroplastic and microplastics contamination in agricultural soils: a case study from Southeast-Hungary. Agrokémia és Talajtan."
+  },
+  {
+   "t": "Tajwar et al. (2022). Assessment of microplastics as contaminants in a coal mining region. Heliyon."
+  },
+  {
+   "t": "Sharmin et al. (2024). Microplastic Contamination of Non-Mulched Agricultural Soils in Bangladesh: Detection, Characterization, Source Apportionment and Probabilistic Health Risk Assessment. Journal of Xenobiotics."
+  },
+  {
+   "t": "J. Álvarez-Lopeztello et al. (2021). Microplastic pollution in neotropical rainforest, savanna, pine plantations, and pasture soils in lowland areas of Oaxaca, Mexico: Preliminary results. Ecological Indicators."
+  },
+  {
+   "t": "Medyńska-Juraszek et al. (2023). Microplastic Pollution in EU Farmland Soils: Preliminary Findings from Agricultural Soils (Southwestern Poland). Agriculture."
+  },
+  {
+   "t": "Park et al. (2022). A comparative study on the distribution behavior of microplastics through FT-IR analysis on different land uses in agricultural soils. Environmental Research."
+  },
+  {
+   "t": "Yang et al. (2022). Distribution and weathering characteristics of microplastics in paddy soils following long-term mulching: A field study in Southwest China. Science of the Total Environment."
+  },
+  {
+   "t": "Piehl, S. et al. (2021). Identification and quantification of macro- and microplastics on an agricultural farmland. Scientific Reports."
+  },
+  {
+   "t": "En-Nejmy K et al. (2025). Microplastics behavior and distribution in mulched agricultural soil under semi-arid climate: A case study from Morocco. Pedosphere\t."
+  },
+  {
+   "t": "Isari et al. (2021). Microplastics in Agricultural Soils: A Case Study in Cultivation of Watermelons and Canning Tomatoes. Water."
+  },
+  {
+   "t": "Duan et al. (2019). Microplastics in Yellow River Delta wetland: Occurrence, characteristics, human influences, and marker. Environmental Pollution."
+  },
+  {
+   "t": "Athavuda et al. (2024). Occurrence and distribution of microplastics in agricultural lands in the Gampaha District of Sri Lanka: Insights from selected paddy fields, vegetable plots, and coconut cultivations. Next Research."
+  },
+  {
+   "t": "Kang et al. (2024). Occurrence of microplastics in natural and farmland soil in the Qilian Mountains of the Northern Tibetan Plateau. Journal of Mountain Science."
+  },
+  {
+   "t": "Ai et al. (2025). Occurrence patterns and ecological implications of microplastic contamination in citrus orchard soils on Karst Sloping Terrains, South China. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Liu et al. (2022). Occurrence, distribution, and characteristics of microplastics in agricultural soil around a solid waste treatment center in southeast China. Journal of Soils and Sediments."
+  },
+  {
+   "t": "Zhang et al. (2022). Occurrence, sources, and relationships of soil microplastics with adsorbed heavy metals in the Ebinur Lake Basin, Northwest China. Journal of Arid Land."
+  },
+  {
+   "t": "Xu et al. (2025). Occurrence, sources, and risks of microplastics in agricultural soils of Weishan Irrigation District in the lower reaches of the Yellow River, China. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Guo et al. (2023). Organic fertilizer and irrigation water are the primary sources of microplastics in the facility soil, Beijing. Science of the Total Environment."
+  },
+  {
+   "t": "Cohen et al. (2021). Parks and Recreational Areas as Sinks of Plastic Debris in Urban Sites: The Case of Light-Density Microplastics in the City of Amsterdam, The Netherlands. Environments."
+  },
+  {
+   "t": "Li et al. (2023). Pollution and Distribution of Microplastics in Grassland Soils of Qinghai–Tibet Plateau, China. Toxics."
+  },
+  {
+   "t": "Yang et al. (2025). Pollution Characteristics and Risk of Microplastics in Soils Related with Land-Use Type. Water, Air, & Soil Pollution."
+  },
+  {
+   "t": "Fakour et al. (2021). Quantification and Analysis of Microplastics in Farmland Soils: Characterization, Sources, and Pathways. Agriculture."
+  },
+  {
+   "t": "Ling et al. (2023). Response of microplastic occurrence and migration to heavy rainstorm in agricultural catchment on the Loess plateau. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Zhang et al.\t (2025). Retention and migration of microplastics in stepped paddy fields. Environmental Research."
+  },
+  {
+   "t": "Wang et al. (2025). Risk assessment and zoning of soil microplastics in a typical megacity, China. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Mahir Tajwar et al. (2023). Risk assessment of microplastic pollution in an industrial region of Bangladesh. Heliyon."
+  },
+  {
+   "t": "van den Berg et al. (2020). Sewage sludge application as a vehicle for microplastics in eastern Spanish agricultural soils. Environmental Pollution."
+  },
+  {
+   "t": "Hu et al. (2024). Significant influence of land use types and anthropogenic activities on the distribution of microplastics in soil: A case from a typical mining-agricultural city. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Zhang et al. (2022). Small-sized microplastics (< 500 μm) in roadside soils of Beijing, China: Accumulation, stability, and human exposure risk. Environmental Pollution."
+  },
+  {
+   "t": "Chai et al. (2020). Soil microplastic pollution in an e-waste dismantling zone of China. Waste Management."
+  },
+  {
+   "t": "Xu et al. (2021). Soil microplastic pollution under different land uses in tropics, southwestern China. Chemosphere."
+  },
+  {
+   "t": "Qaiser et al. (2024). Spatial distribution and impacts of microplastics on potato growth and yield in agroecosystems in Sialkot, Pakistan. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Yan et al. (2025). Spatial distribution of microplastics in Mollisols of the farmland in Northeast China: the role of field management and plastic sources. Geoderma."
+  },
+  {
+   "t": "Mehvish et al. (2020). Spatial distribution of microplastics in soil with context to human activities: a case study from the urban center. Environmental Monitoring and Assessment."
+  },
+  {
+   "t": "Rubab et al. (2025). Spatial insights into microplastics and heavy metals levels, and risks in wastewater irrigated surface soils of Okara, Pakistan. Environmental Pollution."
+  },
+  {
+   "t": "Weber et al. (2020). Spatial patterns of mesoplastics and coarse microplastics in floodplain soils as resulting from land use and fluvial processes. Environmental Pollution."
+  },
+  {
+   "t": "Zhou et al. (2018). The distribution and morphology of microplastics in coastal soils adjacent to the Bohai Sea and the Yellow Sea. Geoderma."
+  },
+  {
+   "t": "Wang et al. (2025). The Migration and Pollution Risk of Microplastics in Water, Soil, Sediments, and Aquatic Organisms in the Caohai Watershed, Southwest China. Water."
+  },
+  {
+   "t": "Ren et al. (2023). The Occurrence and Characteristics of Microplastic Pollution in the Agricultural Soils of Anhui Province, in Eastern China. Water, Air, and Soil Pollution."
+  },
+  {
+   "t": "Zhang et al. (2024). The occurrence and distributions characteristics of microplastics in soils of different land use patterns in Karst Plateau, Southwest China. Science of the Total Environment."
+  },
+  {
+   "t": "Ding et al. (2021). The occurrence of microplastic in Mu Us Sand Land soils in northwest China: Different soil types, vegetation cover and restoration years. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Liu et al. (2022). The persistently breaking trade-offs of three-decade plastic film mulching: Microplastic pollution, soil degradation and reduced cotton yield. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Hao et al. (2025). The potential risk of microplastics accumulation in farmland soils and vegetables from the development of rural tourism. Journal of Environmental Management."
+  },
+  {
+   "t": "Weaver et al. (2025). The Scale and Distribution of Microplastic Pollution in the Soils of a UK Urban Woodland. Water,  Air, & Soil Pollution."
+  },
+  {
+   "t": "Leitão et al. (2023). The spatial distribution of microplastics in topsoils of an urban environment - Coimbra city case-study. Environmental Research."
+  },
+  {
+   "t": "Veloso et al.\t (2025). Tracking the source of microplastics in soil—an exploratory case study in peach orchards from east-central Portugal. Environ Monit Assess."
+  },
+  {
+   "t": "Ziajahromi et al. (2024). Transport and accumulation of microplastics from biosolids to Australian agricultural soils: detection of microplastics down to 1 μm. Environment Science&Technology."
+  },
+  {
+   "t": "Pinto-Poblete et al. (2024). Twenty-One Years of Plastic Mulching on Blueberries: Content of Microplastics and Effects on Soil Properties. Journal of Soil Science and Plant Nutrition."
+  },
+  {
+   "t": "Sakin et al. (2025). Unseen threat: The devastating impact of microplastics on soil health in agricultural lands. CATENA."
+  },
+  {
+   "t": "Lei et al. (2023). Urban Microplastic Pollution Revealed by a Large-Scale Wetland Soil Survey. Environment Science&Technology."
+  },
+  {
+   "t": "Atem et al. (2025). Urban soil microplastic characterization across diverse land use types along the Anyangcheon stream in Seoul, Korea. Environmental Geochemistry and Health ."
+  },
+  {
+   "t": "Li et al. (2023). Vertical distribution and characteristics of soil microplastics under different land use patterns: A case study of Shouguang City, China. Science of the Total Environment."
+  },
+  {
+   "t": "Seidel et al. (2025). Vertical distribution and post-depositional translocation of microplastics in a Rhine floodplain soil. Scientific Reports."
+  },
+  {
+   "t": "Helcoski et al. (2020). Wetland soil microplastics are negatively related to vegetation cover and stem density. Environmental Pollution."
+  },
+  {
+   "t": "Yang et al. (2021). Abundance and morphology of microplastics in an agricultural soil following long-term repeated application of pig manure. Environmental Pollution."
+  },
+  {
+   "t": "Yu et al. (2023). Abundances of agricultural microplastics and their contribution to the soil organic carbon pool in plastic film mulching fields of Xinjiang, China. Chemosphere."
+  },
+  {
+   "t": "Wang et al. (2022). Accumulation of microplastics in greenhouse soil after long-term plastic film mulching in Beijing, China. Science of the Total Environment."
+  },
+  {
+   "t": "Huang et al. (2020). Agricultural plastic mulching as a source of microplastics in the terrestrial environment. Environmental Pollution."
+  },
+  {
+   "t": "Radford et al. (2023). Agricultural soils and microplastics: Are biosolids the problem?. Frontiers in Soil Science."
+  },
+  {
+   "t": "Harms et al. (2021). Amount, distribution and composition of large microplastics in typical agricultural soils in Northern Germany. Science of the Total Environment."
+  },
+  {
+   "t": "Li et al. (2021). Are microplastics correlated to phthalates in facility agriculture soil?. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Jia et al. (2022). Automated identification and quantification of invisible microplastics in agricultural soils\t. Science of The Total Environment."
+  },
+  {
+   "t": "Wahl et al. (2024). Condition of composted microplastics after they have been buried for 30 years: Vertical distribution in the soil and degree of degradation. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Boonsong et al. (2025). Contamination of microplastics in greenhouse soil subjected to plastic mulching. Environmental Technology & Innovation."
+  },
+  {
+   "t": "Chen et al. (2022). Different functional areas and human activities significantly affect the occurrence and characteristics of microplastics in soils of the Xi'an metropolitan area. Science of the Total Environment."
+  },
+  {
+   "t": "Zhang et al. (2022). Distribution and migration characteristics of microplastics in farmland soils, surface water and sediments in Caohai Lake, southwestern plateau of China. Journal of Cleaner Production."
+  },
+  {
+   "t": "Zhang et al. (2025). Distribution Characteristics and Sources of Microplastics in Inland Wetland Ecosystem Soils. Water."
+  },
+  {
+   "t": "Hu et al. (2021). Distribution of microplastics in mulched soil in Xinjiang, China. Int J Agric & Biol Eng."
+  },
+  {
+   "t": "Zhang et al. (2022). Effects of land use and landscape on the occurrence and distribution of microplastics in soil, China. Science of the Total Environment."
+  },
+  {
+   "t": "Thakur et al. (2023). Identification and characterization of extracted microplastics from agricultural soil near industrial area: FTIR and X-ray diffraction method. Environmental Quality Management."
+  },
+  {
+   "t": "Walker et al. (2024). Microplastic fate in a chronosequence of biosolid-amended agricultural soil in Southern Ontario, Canada. European Journal of Soil Science."
+  },
+  {
+   "t": "Singh et al. (2022). Identification, characterization, and implications of microplastics in soil - A case study of Bhopal, central India. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Wang et al. (2024). Impact of long-term conventional and biodegradable film mulching on microplastic abundance, soil structure and organic carbon in a cotton field. Environmental Pollution."
+  },
+  {
+   "t": "Yang et al. (2023). Impact of soil structure and texture on occurrence of microplastics in agricultural soils of karst areas. Science of the Total Environment."
+  },
+  {
+   "t": "Praveena et al. (2024). Microplastics in Urban Soils From Different Land Use Activities of Cyberjaya, Malaysia. Land Degradation & Development."
+  },
+  {
+   "t": "Li et al. (2025). Spatio-Temporal Variation of Soil Microplastics as Emerging Contamination After Application of Organic Mulching in Phyllostachys violascens Forests. Land Degradation & Development."
+  },
+  {
+   "t": "Beriot et al. (2020). Low density-microplastics detected in sheep faeces and soil: A case study from the intensive vegetable farming in Southeast Spain. Science of the Total Environment."
+  },
+  {
+   "t": "Xue et al. (2023). Meso- and microplastic contamination in mulching cultivated soil at a national scale, China. Journal of Cleaner Production."
+  },
+  {
+   "t": "Liao et al. (2023). Microplastic characteristics and microplastic-heavy metal synergistic contamination in agricultural soil under different cultivation modes in Chengdu, China. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Hulisz et al. (2025). Microplastic contamination in soils of urban allotment gardens (Toruń, Poland). Journal of Soils and Sediments."
+  },
+  {
+   "t": "Wei et al. (2025). Microplastic Pollution and Its Ecological Risks in the Xisha Islands, South China Sea. Toxics."
+  },
+  {
+   "t": "Jamtsho et al. (2024). Microplastic Pollution in Riparian Soils of the Rapidly Growing City of Thimphu, Bhutan. Water, Air, & Soil Pollution."
+  },
+  {
+   "t": "Zhang et al. (2023). Microplastic transport during desertification in drylands: Abundance and characterization of soil microplastics in the Amu Darya-Aral Sea basin, Central Asia. Journal of Environmental Management."
+  },
+  {
+   "t": "Tian et al. (2025). Microplastics Abundance and Spatial Distribution in Bayinbuluk Alpine Swamp Meadow. Agriculture."
+  },
+  {
+   "t": "Ye et al. (2024). Microplastics abundance associated with farmland use types and the impact on soil microbial communities: A case study in Southern China. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Zhang et al. (2019). Microplastics from mulching film is a distinct habitat for bacteria in farmland soil. Science of the Total Environment."
+  },
+  {
+   "t": "Ragobour et al. (2021). Microplastics in agricultural soils, wastewater effluents and sewage sludge in Mauritius. Science of the Total Environment."
+  },
+  {
+   "t": "Liu et al. (2022). Microplastics in arid soils: Impact of different cropping systems (Altay, Xinjiang). Environmental Pollution."
+  },
+  {
+   "t": "Praveena et al. (2023). Microplastics pollution in agricultural farms soils: preliminary findings from tropical environment (Klang Valley, Malaysia). Environ Monit Assess."
+  },
+  {
+   "t": "Bai et al. (2024). Occurrence characteristics and ecological impact of agricultural soil microplastics in the Qinghai Tibetan Plateau, China. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Cao et al. (2021). Occurrence, distribution and affecting factors of microplastics in agricultural soils along the lower reaches of Yangtze River, China. Science of The Total Environment."
+  },
+  {
+   "t": "Zhu et al. (2023). Quantification and characterization of microplastics in farmland soils of Jiangsu Province, East China. Environmental Science and Pollution Research."
+  },
+  {
+   "t": "Beriot et al. (2021). Sources of Light Density Microplastic Related to Two Agricultural Practices: The Use of Compost and Plastic Mulch. Environments."
+  },
+  {
+   "t": "Zhang et al. (2018). The distribution of microplastics in soil aggregate fractions in southwestern China\t. Science of the Total Environment."
+  },
+  {
+   "t": "Collin J. Weber & Moritz Bigalke (2025). Forest soils accumulate microplastics through atmospheric deposition. Communications Earth & Environment."
+  },
+  {
+   "t": "Hansen, A.A. & Vollertsen, J. (2016). Microplastic in Danish wastewater: Sources, occurrences and fate. Environmental Protection Agency / Aalborg University."
+  },
+  {
+   "t": "Zhou et al. (2020). Pollution of Microplastics in Coastal Plain of the Huangshui River Basin. IOP Conf. Ser.: Earth Environ. Sci.."
+  },
+  {
+   "t": "Reethu et al. (2023). A first report on the spatial and temporal variability of microplastics in coastal soils of an urban town in south-western India: Pre- and post-COVID scenario. Marine Pollution Bulletin."
+  },
+  {
+   "t": "Gupta et al. (2024). A modified methodology for extraction and quantification of microplastics in soil\t. NanoImpact."
+  },
+  {
+   "t": "Cusworth et al. (2024). A nationwide assessment of microplastic abundance in agricultural soils: The influence of plastic crop covers within the United Kingdom. Plants, People, Planet."
+  },
+  {
+   "t": "Jahedi et al. (2025). Abundance, distribution, and ecological risks of microplastics in urban and agricultural topsoil of Mian-Ab Plain, Iran. Springer (SN Applied Sciences)."
+  },
+  {
+   "t": "Ashiq et al. (2023). Abundance, spatial distribution, and physical characteristics of microplastics in stormwater detention ponds. Frontiers of Environmental Science & Engineering."
+  },
+  {
+   "t": "Sun et al. (2026). Accumulation of soil microplastics and phthalate esters in nine typical Chinese croplands using plastic mulch film. Frontiers of Agricultural Science and Engineering."
+  },
+  {
+   "t": "Wang et al. (2025). Agricultural plastic films reshape soil microplastic distribution, nitrogen cycle and ecological risks in facility agriculture. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Tiwari & Sistla (2024). Agricultural plastic pollution reduces soil function even under best management practices. PNAS Nexus."
+  },
+  {
+   "t": "Akca et al. (2024). An evaluation on microplastic accumulations in Turkish soils under different land uses. Science of the Total Environment."
+  },
+  {
+   "t": "Xiao et al. (2025). Anthropogenic-vegetation dual controls on the hotspots of microplastic pollution in urban green space soil. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Wang et al. (2024). Antibiotics and microplastics in manure and surrounding soil of farms in the Loess Plateau: Occurrence and correlation. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Sutton et al. (2025). Anthropogenic microfibres and other microplastics in the sediments and soils of a small, moorland reservoir (Burrator, southwest England). Discover Environment."
+  },
+  {
+   "t": "Zhao et al. (2025). Anthropogenic activities and hydrologic environment of Danjiangkou Reservoir regulate soil microplastics in the water level fluctuation zone. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Khalid et al. (2025). Association of microplastics with lead and cadmium in soil: Land-use and temporal trends. Journal of Environmental Chemical Engineering."
+  },
+  {
+   "t": "Choi et al. (2021). Plastic contamination of forest, urban, and agricultural soils: a case study of Yeoju City in the Republic of Korea. Journal of Soils and Sediments."
+  },
+  {
+   "t": "Gogoi et al. (2025). Changes in Microplastic and Associated Elemental Constituents Across Different Rice Farming Systems in North East India. Bulletin of Environmental Contamination and Toxicology."
+  },
+  {
+   "t": "Prajapati et al. (2024). Characterization of Microplastics and Associated Heavy Metals in Urban Soils Affected by Anthropogenic Littering: Distribution, Spatial Variation, and Influence of Soil Properties. Soil and Sediment Contamination."
+  },
+  {
+   "t": "Rolf et al. (2022). Flooding frequency and floodplain topography determine abundance of microplastics in an alluvial Rhine soil. Science of the Total Environment."
+  },
+  {
+   "t": "Koutnik et al. (2022). Children's playgrounds contain more microplastics than other areas in urban parks. Science of the Total Environment."
+  },
+  {
+   "t": "Xu et al. (2022). Co-occurrence of light microplastics and phthalate esters in soils of China. Science of the Total Environment."
+  },
+  {
+   "t": "Weber et al. (2022). Deposition and in-situ translocation of microplastics in floodplain soils. Science of the Total Environment."
+  },
+  {
+   "t": "Wahyudi et al. (2025). Determination and quantification of microplastics in goat farms. Bioresource Technology Reports."
+  },
+  {
+   "t": "Iswahyudi I. et al. (2025). Determination and Quantification of Microplastics in Grasslands for Feed. Environmental Quality Management."
+  },
+  {
+   "t": "Chen et al. (2025). Development and application of an efficient microplastics extraction method based on glycerol flotation for environmental soil samples. Gondwana Research."
+  },
+  {
+   "t": "Bian et al. (2025). Distribution and ecological risks of microplastics in a tropical tourism island area in Hainan, China. Journal of Oceanology and Limnology."
+  },
+  {
+   "t": "Li et al. (2025). Distribution characteristics and integrated ecological risks evaluation modelling of microplastics and heavy metals in geological high background soil. Science of the Total Environment."
+  },
+  {
+   "t": "Zhang et al. (2025). Distribution characteristics and transport pathways of soil microplastics in coral reef islands. Marine Pollution Bulletin."
+  },
+  {
+   "t": "Cui et al. (2025). Distribution characteristics of microplastics in soil profiles and aggregates of farmland with different mulching years. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Zhou et al. (2024). Distribution characteristics of soil microplastics and their impact on soil physicochemical properties in agricultural areas of the North China plain. Environmental Science Processes & Impacts."
+  },
+  {
+   "t": "Yoon et al. (2024). Distribution of microplastics in soil by types of land use in metropolitan area of Seoul. Applied Biological Chemistry."
+  },
+  {
+   "t": "Ren et al. (2026). Effect of biodegradable films on microplastic distribution and microbial community composition in paddy soil. Frontiers of Agricultural Science and Engineering."
+  },
+  {
+   "t": "Wang et al. (2024). Effect of land use on occurrence and spatial variability of soil microplastics in agricultural watershed. Ecological Frontiers."
+  },
+  {
+   "t": "Li et al. (2025). Effects of long-term plastic film mulching on microplastic and phthalate esters pollution in salt-affected soils. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Li et al. (2024). Environmental fate of microplastics in high-altitude basins: the insights into the Yarlung Tsangpo River Basin. Journal of Environmental Management."
+  },
+  {
+   "t": "Zhao et al. (2022). Environmental risk of multi-year polythene film mulching and its green solution in arid irrigation region. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Cui et al. (2024). Factors influencing the distribution, risk, and transport of microplastics and heavy metals for wildlife and habitats in \"island\" landscapes: From source to sink. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Karthick et al. (2024). Identification and characterization of microplastics contamination in domestic sewage wastewater irrigated of Napier grass (Pennisetum purpureum) agricultural field. Proceedings of the Indian National Science Academy."
+  },
+  {
+   "t": "Qiu et al. (2023). Identification of potentially contaminated areas of soil microplastic based on machine learning: A case study in Taihu Lake region, China. Science of The Total Environment."
+  },
+  {
+   "t": "Krishna et al. (2024). Investigation of microplastics and microplastic communities in selected river and lake basin soils of Thiruvananthapuram District, Kerala, India. Environ Monit Assess."
+  },
+  {
+   "t": "Gonzales et al. (2025). Mesoplastic and Microplastic Pollution in the Soil of Small-Scale Agricultural Areas in Iligan, Mindanao, Philippines. Soil and Sediment Contamination."
+  },
+  {
+   "t": "Lwanga et al. (2023). Microplastic appraisal of soil, water, ditch sediment and airborne dust: The case of agricultural systems. Environmental Pollution."
+  },
+  {
+   "t": "Liu et al. (2023). Microplastic Characteristics in Equus kiang (Tibetan Wild Ass) Feces and Soil on the Southern Tibetan Plateau, China. Environment Science&Technology."
+  },
+  {
+   "t": "Liu et al. (2025). Microplastic contamination in cotton soils following long-term mulching: A field study for the Xinjiang production and construction corps in China. Results in Engineering\t."
+  },
+  {
+   "t": "Saha et al. (2025). Microplastic diversity, risks and soil impacts: A multi-metric assessment across land-use systems. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Weber et al. (2024). Microplastic in long-term soil monitoring: first spatial and temporal data on plastics in agricultural topsoils. Journal of Soils and Sediments."
+  },
+  {
+   "t": "Singh et al. (2024). Microplastic pollution in terrestrial environment: Identification, characterization, and risk assessment in Indore, Central India. Soil Use and Management."
+  },
+  {
+   "t": "Islam et al. (2025). Microplastics in agricultural soils: Evidence from an industrial suburb of Bangladesh. Journal of Hazardous Materials Advances."
+  },
+  {
+   "t": "Mwesiga et al. (2025). Microplastics in irrigation water and vegetable garden soils adjacent to the Msimbazi river, Tanzania. Discover Applied Sciences."
+  },
+  {
+   "t": "Cabrera et al. (2025). Microplastics in mature SUDS: evaluation of soil storage and its link to larger plastics. Ingeniería del Agua."
+  },
+  {
+   "t": "Kukharchyk et al.\t (2023). Microplastics in Soils of the Thala Hills, East Antarctica. Eurasian Soil Science."
+  },
+  {
+   "t": "Abbasi et al. (2021). Microplastics in the Lut and Kavir Deserts, Iran. Environment Science&Technology."
+  },
+  {
+   "t": "Zhang et al. (2021). Microplastics pollution from different plastic mulching years accentuate soil microbial nutrient limitations. Gondwana Research."
+  },
+  {
+   "t": "Gutiérrez et al. (2021). Morphospecies Abundance of Above-Ground Invertebrates in Agricultural Systems under Glyphosate and Microplastics in South-Eastern Mexico. Environments."
+  },
+  {
+   "t": "Rolf et al. (2024). Multi-method analysis of microplastic distribution by flood frequency and local topography in Rhine floodplains. Science of the Total Environment."
+  },
+  {
+   "t": "Fernandes et al. (2022). Municipal Park Grounds and Microplastics Contamination. Journal of Polymers and the Environment."
+  },
+  {
+   "t": "Ding et al. (2024). Occurrence and distribution of microplastics in the adjacent environment of Yellow River Delta, China. Marine Pollution Bulletin."
+  },
+  {
+   "t": "Wang et al. (2024). Pollution level and distribution characteristics of heavy metals and microplastics in the soils from the Qionghai Lake Wetland, Southwest China. Gondwana Research."
+  },
+  {
+   "t": "Bellouk et al. (2025). Prevalence of microplastics in agricultural soils in southern Portugal. International Journal of Environmental Analytical Chemistry."
+  },
+  {
+   "t": "Luqman et al. (2023). Quantification and characterization of microplastics (MPs) pollution in peri-urban agricultural lands of Lahore, Pakistan. PLOS ONE."
+  },
+  {
+   "t": "He et al. (2024). Record of microplastic deposition revealed by ornithogenic soil and sediment profiles from Ross Island, Antarctica. Environmental Research."
+  },
+  {
+   "t": "Safa M. El-masry et al. (2025). Seasonal variations and risk assessment of microplastic contamination in agricultural soil and associated macroinvertebrates in Egypt. Scientific Reports."
+  },
+  {
+   "t": "Smyth et al. (2025). Soil contamination by microplastics in a small French agricultural watershed. Environmental Pollution."
+  },
+  {
+   "t": "Liu et al. (2023). Soil contamination in nearby natural areas mirrors that in urban greenspaces worldwide. Nature Communications."
+  },
+  {
+   "t": "Arévalo-Hernández et al. (2025). Spatial Distribution and Geostatistical Prediction of Microplastic Abundance in a Micro-Watershed with Tropical Soils in Southeastern Brazil. Agronomy."
+  },
+  {
+   "t": "Chen et al. (2024). Spatial-temporal distribution and fluxes of microplastics in Jiulong River basin. Journal of Oceanology and Limnology."
+  },
+  {
+   "t": "Phyllei et al. (2025). Study on the Prevalence and Characteristics of Microplastics in the Agricultural Soil of Rice Bowl of Puducherry - Bahour, India. The National Academy of Sciences."
+  },
+  {
+   "t": "Qian et al. (2023). Temporal and spatial variation of microplastics in Baotou section of Yellow River, China. Journal of Environmental Management."
+  },
+  {
+   "t": "Amrutha et al. (2020). The first report on the source-to-sink characterization of microplastic pollution from a riverine environment in tropical India. Science of the Total Environment."
+  },
+  {
+   "t": "Li et al. (2025). Vertical distributions of microplastics in long-term mulched soils and their potential impacts on soil properties and microbial diversity. Journal of Hazardous Materials."
+  },
+  {
+   "t": "Beni et al. (2023). Higher concentrations of microplastics in runoff from biosolid-amended croplands than manure-amended croplands. Communications Earth & Environment."
+  },
+  {
+   "t": "Chandrakanthan et al. (2024). Microplastics are ubiquitous and increasing in soil of a sprawling urban area, Phoenix (Arizona). Science of the Total Environment."
+  },
+  {
+   "t": "Li et al. (2020). Microplastics in agricultural soils: Extraction and characterization after different periods of polythene film mulching in an arid region. Science of the Total Environment."
+  },
+  {
+   "t": "Li et al. (2020). Microplastics in agricultural soils: Extraction and characterization afterdifferent periods of polythene film mulching in an arid region. Science of the Total Environment."
+  },
+  {
+   "t": "Fuller et al. (2016). A Procedure for Measuring Microplastics using Pressurized Fluid Extraction. Environmental Science & Technology."
+  },
+  {
+   "t": "Liu et al. (2019). A method for extracting soil microplastics through circulation of sodium bromide solutions. Environmental Science & Technology."
+  },
+  {
+   "t": "Chouchene et al. (2022). Soil contamination by microplastics in relation to local agricultural  development as revealed by FTIR, ICP-MS and pyrolysis-GC/MS. Environmental Pollution."
+  },
+  {
+   "t": "Braun et al. (2023). Microplastic contamination of soil: Are input pathways by compost overridden by littering?. Science of the Total Environment."
+  },
+  {
+   "t": "Hoshyari et al. (2023). Characterization of microplastic, metals associated and ecological risk assessment in the topsoil of shiraz metropolis, south west of Iran. Chemosphere."
+  },
+  {
+   "t": "Tran et al. (2023). Occurrence and distribution of microplastics in long-term biosolid-applied rehabilitation land: An overlooked pathway for microplastic entry into terrestrial ecosystems in Australia. Environmental Pollution."
+  },
+  {
+   "t": "Suchi et al. (2025). Distribution Patterns and Ecological Risks of Microplastics at Major Waste Disposal Environments in Dhaka, Bangladesh. Water, Air, & Soil Pollution."
+  },
+  {
+   "t": "Cusworth et al. (2024). Agricultural fertilisers contribute substantially to microplastic concentrations in UK soils. Communications Earth & Environment."
+  },
+  {
+   "t": "Kato et al. (2024). Vertical distribution of microplastics in urban farmland soils. A case of Mabibo Bonde la Mchicha farm, Dar es Salaam, Tanzania. Environmental Advances."
+  },
+  {
+   "t": "Mikavica et al. (2025). Distribution of microplastics in (sub)urban soils of Serbia and Cd, As, and Pb uptake by Capsella bursa-pastoris. Chemosphere."
+  },
+  {
+   "t": "Xu et al. (2022). New separation protocol reveals spray painting as a neglected source of microplastics in soils. Environmental Chemistry Letters."
+  },
+  {
+   "t": "Kumari et al. (2025). Influence of soil characteristics and agricultural practices on microplastic concentrations in sandy soils and their association with heavy metal contamination. Environmental Monitoring and Assessment."
+  },
+  {
+   "t": "Hossain et al. (2024). Analysis and risk evaluation of soil microplastics in the Rohingya refugee camp area, Bangladesh: A comprehensive study. Regional Studies in Marine Science."
+  },
+  {
+   "t": "Zubris et al. (2005). Synthetic fibers as an indicator of land application of sludge. Environmental Pollution."
+  },
+  {
+   "t": "Baldwin, A.K., Corsi, S.R., and Mason, S.A., 2016, Microplastics in 29 Great Lakes tributaries (2014-15): U.S. Geological Survey data release, http://dx.doi.org/10.5066/F7ZC80ZP.",
+   "doi": "https://doi.org/10.5066/F7ZC80ZP"
+  },
+  {
+   "t": "Baldwin, A.K., Spanjer, A.R., Hayhurst, B., and Hamilton, D., 2020, Microplastics in the Delaware River, 2018: U.S. Geological Survey data release, https://doi.org/10.5066/P9QVIVX3.",
+   "doi": "https://doi.org/10.5066/P9QVIVX3"
+  },
+  {
+   "t": "Lucena, Z., 2026, Microplastics in Galveston Bay tributaries, Texas, 2020-2021: U.S. Geological Survey data release, https://doi.org/10.5066/P13GHXRE.",
+   "doi": "https://doi.org/10.5066/P13GHXRE"
+  },
+  {
+   "t": "Coles, J.F., Fisher, S.C., and Spanjer, A.R., 2020, Microplastics data collected from streams in the northeastern United States, 2017-2018: U.S. Geological Survey data release, https://doi.org/10.5066/P9DT5N3N.",
+   "doi": "https://doi.org/10.5066/P9DT5N3N"
+  },
+  {
+   "t": "Antidormi, M.R., 2023, Microplastics in the Alplaus Kill at Glenridge, NY (01355470), 2018-2019: U.S. Geological Survey data release, https://doi.org/10.5066/P9677TSP.",
+   "doi": "https://doi.org/10.5066/P9677TSP"
+  },
+  {
+   "t": "Baldwin, A.K., Lenaker, P.L., Corsi, S.R.,  Mason, S.A., Reneau, P.C., and Scott, J.W., 2019, Microplastics in the water column and sediment in Milwaukee-Area streams, the Milwaukee Harbor, and Lake Michigan, 2016: U.S. Geological Survey data release, https://doi.org/10.5066/P9FM835B.",
+   "doi": "https://doi.org/10.5066/P9FM835B"
+  },
+  {
+   "t": "Lenaker, P.L., Corsi, S.R., and Mason, S.A., 2020, Microplastics in the surficial benthic sediment from Lake Michigan and Lake Erie, 2013 and 2014: U.S. Geological Survey data release, https://doi.org/10.5066/P9WJUODZ.",
+   "doi": "https://doi.org/10.5066/P9WJUODZ"
+  },
+  {
+   "t": "Lenaker, P.L., Marchand, J., Minor, E.C., Duffey, D., Romano, J.T., and Thomas, A., 2025, Surface water microplastics concentrations and characteristics from inland lakes in Minnesota, 2023: Version 1: U.S. Geological Survey data release, https://doi.org/10.5066/P13GVQ4T.",
+   "doi": "https://doi.org/10.5066/P13GVQ4T"
+  },
+  {
+   "t": "Baldwin, A.K., King, Kerensa, Mason, S.A., Hoellein, T.J., Kim, Lisa, and Karns, Byron, 2017, Data release for microplastics in water, sediment, fish, and mussels in the St. Croix National Scenic Riverway and Mississippi National River and Recreation Area, Wisconsin and Minnesota, 2015: U.S. Geological Survey data release, https://doi.org/10.5066/F7HT2MJX.",
+   "doi": "https://doi.org/10.5066/F7HT2MJX"
+  },
+  {
+   "t": "Santiago Gonzalez, I., Williams, A.M., and Hulsey, K.M., 2026, Microplastics data collected from the Missouri River alluvial aquifer and surface water sites near Independence and Columbia, Missouri during 2025: U.S. Geological Survey data release, https://doi.org/10.5066/P1M63KNQ.",
+   "doi": "https://doi.org/10.5066/P1M63KNQ"
+  },
+  {
+   "t": "Gedik, K., Akdemir, T., İşseven, N., Eryaşar, A.R., Terzi, Y., Gündoğdu, S., Öztürk, R.Ç., Mutlu, T., and Dalgıç, G. (2026). Riverine microplastic concentrations and characterization in 10 Turkish Aegean and Mediterranean drainage basins. iScience.",
+   "doi": "https://doi.org/10.5281/zenodo.25364583"
+  }
+ ]
+}
