@@ -155,6 +155,22 @@ def dataset(**kw):
     return len(DATASETS) - 1
 
 
+SIZE_RE = re.compile(r"(\d*\.?\d+)\s*(?:[–-]\s*(\d*\.?\d+)\s*)?(mm|µm|μm|um)\b")
+
+
+def size_range(text):
+    """Smallest and largest particle size in µm named in a text such as
+    "0.355–5.6 mm", "106 µm and larger" or "50 μm field screen; 0.45 μm final filter".
+    The upper limit is None when only a lower limit is given."""
+    los, his = [], []
+    for a, b, unit in SIZE_RE.findall(str(text or "")):
+        k = 1000 if unit == "mm" else 1
+        los.append(float(a) * k)
+        if b:
+            his.append(float(b) * k)
+    return (min(los) if los else None), (max(his) if his else None)
+
+
 def add(rec):
     if rec.get("lat") is None or rec.get("lon") is None:
         return
@@ -165,6 +181,14 @@ def add(rec):
     rec["u"] = rec["u"].replace("items", "particles")
     rec["y"] = rec.get("y") or year_of(rec.get("t"))
     rec["f"] = {k: v for k, v in (rec.get("f") or {}).items() if v not in (None, "", "NA")}
+    if rec.get("lo") is None:
+        f = rec["f"]
+        rec["lo"], rec["hi"] = size_range(f.get("Size range") or f.get("Size fractions") or f.get("Mesh / filter size"))
+    for k in ("lo", "hi"):
+        if rec.get(k) is None:
+            rec.pop(k, None)
+        else:
+            rec[k] = round(rec[k], 3)
     for k in ("p", "sh", "f", "r", "t", "n"):
         if rec.get(k) in (None, {}, ""):
             rec.pop(k, None)
@@ -380,12 +404,12 @@ def build_soil():
             "y": year_of(r["Sampling date"]) or year_of(r["Publication year"]),
             "n": clean(r["Location"]) or "Soil site", "s": ds,
             "r": REFS.add(f"{r['Author']} ({r['Publication year']}). {r['Title']}. {r['Journal']}."),
+            "lo": num(r.get("Size min(μm)")), "hi": num(r.get("Size max(μm)")),
             "p": c.get("poly") or ({str(r["Dominant polymer"]): None} if r.get("Dominant polymer") else None),
             "sh": c.get("shape") or None, "sz": c.get("size") or None,
             "f": {
                 "Land use": r["Land use"], "Original land use": r["Original Land use"],
                 "Soil layer depth": depth, "Particle size range studied": size,
-                "Size-harmonized abundance (20–5000 µm)": f"{sig(num(r['abundance_corrected']))} items/kg" if num(r.get("abundance_corrected")) else None,
                 "Dominant polymer": clean(r["Dominant polymer"]), "Dominant shape": clean(r["Dominant shape"]),
                 "Dominant size": clean(r["Dominant size range"]),
                 "Extraction": clean(r["Sample pretreatment"]),
@@ -715,10 +739,11 @@ def build_turkey():
             add({
                 "id": f"tr-{r['ID']}-{season}", "e": "river", "k": "sci",
                 "lat": st["Station latitude (°N)"], "lon": st["Station longitude (°E)"], "v": num(r[col]),
-                "u": "particles/m³", "t": date, "n": f"{st['River (sampling station)']} river mouth, Türkiye", "s": ds, "r": ref,
+                "u": "particles/m³", "t": date, "n": f"{st['River (sampling station)']} river mouth, Türkiye", "s": ds, "r": ref, "lo": 200,
                 "p": comp.get(("Polymer", season, basin)), "sh": comp.get(("Shape", season, basin)), "col": comp.get(("Color", season, basin)),
                 "f": {"Season": season, "Standard deviation": f"± {r[sd]} particles/m³", "Drainage basin": basin,
                       "Flows into": st["Receiving sea"], "Sampling method": "Three replicate 200 µm plankton nets",
+                      "Size range": "200 µm and larger",
                       "Composition shown": f"Basin average, {season.lower()} 2025"},
             })
 

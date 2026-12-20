@@ -42,10 +42,35 @@ Downloads are cached in `.cache/`. Delete that folder to fetch everything again.
 
 ## Reading the map
 
-- **Color** ranks a sample against other samples from the same environment and unit, in five equal groups (Very low to Very high). Gray means none were detected. Units and methods differ too much across environments for one absolute scale.
+- **Color** ranks a sample against other samples from the same environment and unit, in five equal groups (Very low to Very high), after rescaling every count to one particle-size range (see below). Light gray means none were detected; dark gray means the study didn't report its size range, so it isn't ranked. Units differ too much across environments for one absolute scale.
 - **Shape**: diamond = government monitoring (USGS), circle = peer-reviewed research, square = citizen science.
-- **Number** inside a marker (from zoom level 5) is the measured concentration. Click for the unit, polymer types, particle shapes, colors and sizes, sampling method, mesh size, and links to the study and dataset.
-- Compare samples with care: a study filtering down to 20 µm finds far more particles than a 333 µm net tow.
+- **Number** inside a marker (from zoom level 5) is the concentration rescaled to 20–5000 µm; the popup shows it next to the measured value. Click for the unit, polymer types, particle shapes, colors and sizes, sampling method, mesh size, and links to the study and dataset.
+
+### Size alignment
+
+Finer nets and filters catch more particles, so raw counts from a 0.45 µm filter and a 333 µm net can't be ranked together. The map rescales each count to the 20–5000 µm range with the correction factor of [Koelmans et al. (2020)](https://doi.org/10.1021/acs.est.0c02982), which assumes particle sizes follow a power law with slope α:
+
+CF = (5000^(1−α) − 20^(1−α)) / (hi^(1−α) − lo^(1−α))
+
+Here lo and hi are the smallest and largest particle sizes the study measured, in µm.
+
+| Environment | α | Source |
+|---|---|---|
+| Ocean surface water | 2.07 | Kooi et al. 2021, marine surface water |
+| Lake and river water | 2.64 | Kooi et al. 2021, freshwater surface water |
+| Ocean sediment, beaches | 2.57 | Kooi et al. 2021, marine sediment |
+| Lake and river sediment | 3.25 | Kooi et al. 2021, freshwater sediment |
+| Groundwater | 2.68 | Kooi et al. 2021, average across water and sediment |
+| Soil | 1.44 | Slope the global soil dataset's authors used for their own 20–5000 µm harmonization |
+
+[Kooi et al. 2021](https://doi.org/10.1016/j.watres.2021.117429) is the source of the compartment slopes. Further rules:
+
+- **Lower limit:** the reported mesh or filter size. Limits below 20 µm are raised to 20 µm, the usual detection limit for identifying particles.
+- **Upper limit:** 5000 µm when the study reports none.
+- **Nurdle Patrol counts:** all use the same 10-minute search, so they are compared as measured.
+- **Missing size range:** samples without one aren't ranked.
+
+The choice of target range doesn't change the ranking, only the displayed estimates. Turn rescaling off in Filters to rank the measured counts instead.
 
 ## Files
 

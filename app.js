@@ -38,8 +38,32 @@ const LEVELS = [
   { c: 1, label: 'Low', color: '#2f9be0', text: '#fff' },
   { c: 0, label: 'Very low', color: '#5fd7ff', text: '#07202b' },
   { c: -1, label: 'Not detected', color: '#a3acb3', text: '#15191c' },
+  { c: -2, label: 'Size range unknown', color: '#262d32', ring: '#b4bec6', text: '#e9eef2', aligned: true },
 ];
 const LEVEL = Object.fromEntries(LEVELS.map(l => [l.c, l]));
+
+const ALIGN = { lo: 20, hi: 5000 };
+const SLOPE = {
+  ocean: [2.07, 'marine surface water'], lake: [2.64, 'freshwater surface water'], river: [2.64, 'freshwater surface water'],
+  oceansed: [2.57, 'marine sediment'], beach: [2.57, 'marine sediment'],
+  lakesed: [3.25, 'freshwater sediment'], riversed: [3.25, 'freshwater sediment'],
+  ground: [2.68, 'average for all water and sediment'], soil: [1.44, 'slope used by the soil dataset’s authors'],
+};
+const KOELMANS = 'https://doi.org/10.1021/acs.est.0c02982';
+const KOOI = 'https://doi.org/10.1016/j.watres.2021.117429';
+
+function align(r) {
+  r.a = r.cf = null;
+  const s = SLOPE[r.e];
+  if (!s) { r.a = r.v; return; }
+  if (!(r.lo > 0)) return;
+  const lo = Math.max(r.lo, ALIGN.lo), hi = r.hi || ALIGN.hi;
+  if (hi <= lo) return;
+  const b = 1 - s[0], part = (x1, x2) => x2 ** b - x1 ** b;
+  r.cf = part(ALIGN.lo, ALIGN.hi) / part(lo, hi);
+  r.a = r.v * r.cf;
+}
+const shown = r => (state.aligned && r.a != null ? r.a : r.v);
 const KINDS = [
   { key: 'gov', label: 'Government agency', long: 'Government monitoring' },
   { key: 'sci', label: 'Peer-reviewed study', long: 'Peer-reviewed research' },
@@ -68,7 +92,7 @@ const state = {
   all: [], visible: [], datasets: [], refs: [], cities: [],
   noaa: { mode: 'live', lastEdit: null, taken: null, count: 0 },
   f: { env: new Set(ENVS.map(e => e.key)), kind: new Set(KINDS.map(k => k.key)), level: new Set(LEVELS.map(l => l.c)), from: null, to: null, noYear: true },
-  basemap: 'vector', yearMin: 1970, yearMax: new Date().getFullYear(),
+  aligned: true, basemap: 'vector', yearMin: 1970, yearMax: new Date().getFullYear(),
 };
 
 function fmtVal(v) {
@@ -207,6 +231,7 @@ function normalizeNoaa(a, refMap) {
   return {
     id: 'noaa-' + a.ObjectId, e: env, k: kind, lat: a.Latitude__degree_, lon: a.Longitude_degree_, v, u: unit,
     t: date, y: date ? +date.slice(0, 4) : null, n: place.slice(0, 2).join(', ') || a.Country || 'Open ocean',
+    lo: a.Mesh_size__mm_ > 0 ? a.Mesh_size__mm_ * 1000 : null,
     ds: NOAA_DATASETS[kind], ref: long ? { t: long, doi } : null, by: a.ORGANIZATION,
     acc: a.NCEI_Accession_No,
     f: {
@@ -273,13 +298,13 @@ async function load() {
   }
   setProgress('samples', 1);
 
-  rank(recs);
   for (const r of recs) {
+    align(r);
     const p = map.options.crs.latLngToPoint(L.latLng(r.lat, r.lon), 0);
     r.px = p.x; r.py = p.y;
   }
-  recs.sort((a, b) => (a.c - b.c) || (a.v - b.v));
   state.all = recs;
+  rank(recs);
   const years = recs.map(r => r.y).filter(Boolean);
   state.yearMin = Math.min(...years);
   state.yearMax = Math.max(...years);
@@ -295,12 +320,14 @@ async function load() {
 function rank(recs) {
   const groups = new Map();
   for (const r of recs) {
+    r.top = false;
+    if (r.v > 0 && state.aligned && r.a == null) { r.c = -2; r.gn = r.pc = 0; continue; }
     const k = r.e + '|' + r.u;
     if (!groups.has(k)) groups.set(k, []);
     groups.get(k).push(r);
   }
   for (const list of groups.values()) {
-    const vals = list.filter(r => r.v > 0).map(r => r.v).sort((a, b) => a - b);
+    const vals = list.filter(r => r.v > 0).map(shown).sort((a, b) => a - b);
     const n = vals.length;
     const bound = (x, strict) => {
       let lo = 0, hi = n;
@@ -310,13 +337,14 @@ function rank(recs) {
     for (const r of list) {
       r.gn = n;
       if (!(r.v > 0)) { r.c = -1; r.pc = 0; continue; }
-      const below = bound(r.v, true), upTo = bound(r.v, false);
+      const below = bound(shown(r), true), upTo = bound(shown(r), false);
       const p = (below + upTo) / 2 / n;
       r.top = upTo === n && n > 1;
       r.pc = Math.min(99, Math.floor((below / n) * 100));
       r.c = Math.min(4, Math.floor(p * 5));
     }
   }
+  recs.sort((a, b) => (a.c - b.c) || (shown(a) - shown(b)));
 }
 
 const map = L.map('map', {
@@ -460,8 +488,7 @@ const PointsLayer = L.Layer.extend({
     if (!big) {
       for (const [rec, x, y] of onScreen) {
         pathShape(ctx, rec.k, x, y, r);
-        ctx.fillStyle = LEVEL[rec.c].color;
-        ctx.fill(); ctx.stroke();
+        paint(ctx, LEVEL[rec.c]);
         drawn.push([rec, x, y, r]);
       }
     } else {
@@ -487,8 +514,7 @@ const PointsLayer = L.Layer.extend({
       for (let i = dots.length - 1; i >= 0; i--) {
         const [rec, x, y] = dots[i];
         pathShape(ctx, rec.k, x, y, 3.4);
-        ctx.fillStyle = LEVEL[rec.c].color;
-        ctx.fill(); ctx.stroke();
+        paint(ctx, LEVEL[rec.c]);
         drawn.push([rec, x, y, 3.4]);
       }
       ctx.lineWidth = 1.4;
@@ -498,9 +524,8 @@ const PointsLayer = L.Layer.extend({
         const [rec, x, y] = keep[i];
         const lv = LEVEL[rec.c];
         pathShape(ctx, rec.k, x, y, r);
-        ctx.fillStyle = lv.color;
-        ctx.fill(); ctx.stroke();
-        const txt = shortVal(rec.v);
+        paint(ctx, lv);
+        const txt = shortVal(shown(rec));
         ctx.font = `700 ${txt.length > 3 ? r * 0.78 : r * 0.95}px Barlow, system-ui, sans-serif`;
         ctx.fillStyle = lv.text;
         ctx.fillText(txt, x, y + 0.5);
@@ -546,11 +571,21 @@ const PointsLayer = L.Layer.extend({
     for (const d of this._drawn) {
       if (d !== top && (d[1] - top[1]) ** 2 + (d[2] - top[2]) ** 2 <= rr * rr) near.push(d[0]);
     }
-    near.sort((a, b) => (a === top[0] ? -1 : b === top[0] ? 1 : (b.c - a.c) || (b.v - a.v)));
+    near.sort((a, b) => (a === top[0] ? -1 : b === top[0] ? 1 : (b.c - a.c) || (shown(b) - shown(a))));
     return near.slice(0, 60);
   },
 });
 const points = new PointsLayer().addTo(map);
+
+function paint(ctx, lv) {
+  ctx.fillStyle = lv.color;
+  ctx.fill();
+  if (!lv.ring) return ctx.stroke();
+  const s = ctx.strokeStyle;
+  ctx.strokeStyle = lv.ring;
+  ctx.stroke();
+  ctx.strokeStyle = s;
+}
 
 function bars(title, obj, colorFn, nameFn) {
   if (!obj) return '';
@@ -577,11 +612,17 @@ function popupHTML(list, i) {
   const pager = list.length > 1
     ? `<div class="pager"><button data-go="${i - 1}" ${i === 0 ? 'disabled' : ''} aria-label="Previous sample">‹</button><span>Sample ${i + 1} of ${list.length} here</span><button data-go="${i + 1}" ${i === list.length - 1 ? 'disabled' : ''} aria-label="Next sample">›</button></div>`
     : '';
-  const rankText = r.c < 0
-    ? 'No particles found in this sample'
-    : r.top
-      ? `Highest of ${nf.format(r.gn)} ${env.label.toLowerCase()} samples in ${esc(r.u)}`
-      : `Higher than ${r.pc}% of ${nf.format(r.gn)} ${env.label.toLowerCase()} samples in ${esc(r.u)}`;
+  const scaled = state.aligned && r.cf != null;
+  const among = `${nf.format(r.gn)} ${env.label.toLowerCase()} samples in ${esc(r.u)}${scaled ? ', compared on the 20–5000 µm range' : ''}`;
+  const rankText = r.c === -2
+    ? 'Not ranked: the study doesn’t report its smallest particle size, so its count can’t be rescaled to the common size range.'
+    : r.c < 0
+      ? 'No particles found in this sample'
+      : r.top ? `Highest of ${among}` : `Higher than ${r.pc}% of ${among}`;
+  const valueRows = scaled
+    ? `<dt>Measured:</dt><dd>${esc(fmtVal(r.v))} ${esc(r.u)}</dd>
+      <dt>At 20–5000 µm:</dt><dd><span class="chip" style="background:${lv.color};color:${lv.text}">${esc(fmtVal(r.a))} ${esc(r.u)}</span></dd>`
+    : `<dt>Concentration:</dt><dd><span class="chip" style="background:${lv.color};color:${lv.text}">${esc(fmtVal(r.v))} ${esc(r.u)}</span></dd>`;
   const details = Object.entries(r.f || {}).filter(([, v]) => v != null && v !== '');
   const links = [];
   if (r.ref?.doi) links.push(`<a href="${esc(r.ref.doi)}" target="_blank" rel="noopener">Study (DOI)</a>`);
@@ -594,10 +635,11 @@ function popupHTML(list, i) {
     <hr>
     <p class="when">Sampled: ${esc(fmtDate(r.t))}</p>
     <dl class="val">
-      <dt>Concentration:</dt><dd><span class="chip" style="background:${lv.color};color:${lv.text}">${esc(fmtVal(r.v))} ${esc(r.u)}</span></dd>
+      ${valueRows}
       <dt>Level:</dt><dd>${esc(lv.label)}</dd>
     </dl>
     <div class="rank">${rankText}</div>
+    ${alignNote(r)}
     ${bars('Plastic types (polymers)', r.p, () => '#4fd1ff', polyName)}
     ${bars('Particle shapes', r.sh, () => '#9fb6c8')}
     ${bars('Particle colors', r.col, swatch)}
@@ -607,6 +649,17 @@ function popupHTML(list, i) {
     <p class="ref"><b>Data license:</b> ${esc(ds.license || '')}</p>
     <div class="links">${links.join('')}</div>
   </div>`;
+}
+
+function alignNote(r) {
+  if (!state.aligned || !(r.v > 0)) return '';
+  const s = SLOPE[r.e];
+  if (!s) return '<p class="note">All Nurdle Patrol counts use the same 10-minute search, so they are compared as measured.</p>';
+  if (r.cf == null) return '';
+  const range = r.hi ? `${fmtVal(r.lo)}–${nf.format(r.hi)} µm` : `${fmtVal(r.lo)} µm and up (5,000 µm assumed as the upper limit)`;
+  const floor = r.lo < ALIGN.lo ? ' Its filter is finer than 20 µm, so it is treated as 20 µm, the usual detection limit for identifying particles.' : '';
+  const cf = r.cf >= 10 ? nf.format(Math.round(r.cf)) : String(+r.cf.toPrecision(2));
+  return `<p class="note">Measured size range: ${esc(range)}.${floor} Rescaled to 20–5000 µm by ×${esc(cf)}, assuming a power-law size distribution with slope ${s[0]} (${esc(s[1])}; <a href="${KOOI}" target="_blank" rel="noopener">Kooi et al. 2021</a>), the method of <a href="${KOELMANS}" target="_blank" rel="noopener">Koelmans et al. 2020</a>.</p>`;
 }
 
 const popup = L.popup({ className: 'mp-popup', maxWidth: 380, minWidth: 260, autoPanPadding: [60, 60], offset: [0, -6] });
@@ -644,7 +697,7 @@ map.on('mousemove', e => {
     if (!list) return hideHover();
     const r = list[0];
     map.getContainer().style.cursor = 'pointer';
-    hoverEl.innerHTML = `${esc(r.n)} · <b>${esc(fmtVal(r.v))}</b> <small>${esc(r.u)}${list.length > 1 ? ` · ${list.length} samples here` : ''}</small>`;
+    hoverEl.innerHTML = `${esc(r.n)} · <b>${esc(fmtVal(shown(r)))}</b> <small>${esc(r.u)}${state.aligned && r.cf != null ? ' at 20–5000 µm' : ''}${list.length > 1 ? ` · ${list.length} samples here` : ''}</small>`;
     hoverEl.style.left = e.originalEvent.clientX + 'px';
     hoverEl.style.top = e.originalEvent.clientY + 'px';
     hoverEl.hidden = false;
@@ -686,6 +739,7 @@ $('filterPanel').addEventListener('change', e => {
   if (t.dataset.env) t.checked ? state.f.env.add(t.dataset.env) : state.f.env.delete(t.dataset.env);
   if (t.dataset.kind) t.checked ? state.f.kind.add(t.dataset.kind) : state.f.kind.delete(t.dataset.kind);
   if (t.id === 'noYear') state.f.noYear = t.checked;
+  if (t.id === 'alignSizes') setAligned(t.checked);
   if (t.id === 'yearFrom' || t.id === 'yearTo') {
     const v = parseInt(t.value, 10);
     state.f[t.id === 'yearFrom' ? 'from' : 'to'] = Number.isFinite(v) ? v : null;
@@ -699,13 +753,22 @@ $('resetFilters').addEventListener('click', () => {
   state.f.from = state.f.to = null;
   state.f.noYear = true;
   document.querySelectorAll('#filterPanel input[type=checkbox]').forEach(i => { i.checked = true; });
+  if (!state.aligned) setAligned(true);
   $('yearFrom').value = $('yearTo').value = '';
   buildLegend();
   applyFilters();
 });
 
+function setAligned(on) {
+  state.aligned = on;
+  rank(state.all);
+  map.closePopup();
+  buildLegend();
+  applyFilters();
+}
+
 function buildLegend() {
-  $('levelList').innerHTML = LEVELS.map(l => `<li><button data-level="${l.c}" aria-pressed="${state.f.level.has(l.c)}" title="Show or hide ${esc(l.label.toLowerCase())} samples"><span class="sw" style="background:${l.color}"></span>${esc(l.label)}</button></li>`).join('');
+  $('levelList').innerHTML = LEVELS.filter(l => !l.aligned || state.aligned).map(l => `<li><button data-level="${l.c}" aria-pressed="${state.f.level.has(l.c)}" title="Show or hide ${esc(l.label.toLowerCase())} samples"><span class="sw" style="background:${l.color}${l.ring ? `;box-shadow:inset 0 0 0 1.5px ${l.ring}` : ''}"></span>${esc(l.label)}</button></li>`).join('');
   $('shapeList').innerHTML = KINDS.map(k => `<li><span>${shapeSVG(k.key)}${esc(k.label)}</span></li>`).join('');
 }
 $('levelList').addEventListener('click', e => {
