@@ -288,7 +288,6 @@ async function load() {
   buildLegend();
   buildSources();
   applyFilters();
-  setStatus();
   $('loading').classList.add('done');
   setTimeout(() => $('loading').remove(), 600);
 }
@@ -661,7 +660,6 @@ function applyFilters() {
   $('shownCount').textContent = nf.format(state.visible.length);
   $('totalCount').textContent = nf.format(state.all.length);
   points.redraw();
-  setStatus();
 }
 
 function glyph(path) {
@@ -734,14 +732,6 @@ function buildSources() {
       <p><a href="${esc(d.url)}" target="_blank" rel="noopener">Dataset page</a>${d.doi && d.doi !== d.url ? ` · <a href="${esc(d.doi)}" target="_blank" rel="noopener">Paper / DOI</a>` : ''}</p>
     </div>`).join('')
     + `<p class="src">Lake, river, sediment, soil and groundwater files were converted on ${state.built ? dayOf(Date.parse(state.built)) : 'the last build'} by <code>scripts/build_data.py</code>. Base map: Natural Earth (public domain).</p>`;
-}
-
-function setStatus() {
-  const n = state.noaa;
-  const total = `${nf.format(state.visible.length)} samples shown`;
-  $('status').innerHTML = n.mode === 'live'
-    ? `<span class="dot"></span>NOAA data live${n.lastEdit ? ` · updated ${dayOf(n.lastEdit)}` : ''} <small>· ${total}</small>`
-    : `<span class="dot saved"></span>NOAA data: saved copy${n.taken ? ` from ${dayOf(Date.parse(n.taken))}` : ''} <small>· ${total}</small>`;
 }
 
 function search(q) {

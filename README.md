@@ -28,7 +28,7 @@ Then open <http://localhost:8765>.
 
 Only NOAA offers a query API. The research and USGS datasets are published files, so `scripts/build_data.py` downloads them through the Zenodo and ScienceBase APIs and converts them into one format.
 
-If the page can't reach NOAA's API (for example on a host that blocks outside requests), it falls back to `data/noaa_snapshot.json`, and the status box in the bottom-left corner says so.
+If the page can't reach NOAA's API (for example on a host that blocks outside requests), it falls back to `data/noaa_snapshot.json`, and the Data sources panel says so.
 
 ## Refresh the converted data
 

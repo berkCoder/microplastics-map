@@ -41,7 +41,7 @@ button, input { font: inherit; color: inherit }
 .tgroup button { box-shadow: none }
 .tgroup button:first-child { border-radius: 6px 6px 0 0; border-bottom: 0 }
 .tgroup button:last-child { border-radius: 0 0 6px 6px }
-.toolbar .bottom { margin-top: auto; margin-bottom: 48px }
+.toolbar .bottom { margin-top: auto }
 .only-small { display: none !important }
 
 /* ---------- basemap menu ---------- */
@@ -130,16 +130,6 @@ button, input { font: inherit; color: inherit }
 .legend li > span { display: flex; align-items: center; gap: 8px; font-size: 15px; min-height: 28px; padding: 1px 4px }
 .legend svg { width: 18px; height: 18px; flex: none }
 
-/* ---------- status (bottom left) ---------- */
-.status {
-  position: fixed; left: 12px; bottom: 12px; z-index: 999; max-width: calc(100% - 220px);
-  background: rgba(30, 36, 41, .92); border: 1px solid #5b6873; border-radius: 6px;
-  padding: 6px 12px; font-size: 15px; font-weight: 600; box-shadow: 0 2px 8px rgba(0, 0, 0, .4);
-}
-.status .dot { display: inline-block; width: 9px; height: 9px; border-radius: 50%; margin-right: 7px; background: #7ef0a8; box-shadow: 0 0 6px #7ef0a8 }
-.status .dot.saved { background: #ffd84d; box-shadow: none }
-.status small { font-weight: 400; color: var(--muted) }
-
 /* ---------- hover label ---------- */
 .hover {
   position: fixed; z-index: 1002; pointer-events: none; transform: translate(14px, -50%);
@@ -209,8 +199,6 @@ button, input { font: inherit; color: inherit }
   .legend .close { position: absolute; top: 0; right: 10px; width: 36px; height: 36px }
   .panel, .panel.wide { left: 64px; right: 8px; width: auto; top: 8px; max-height: calc(100% - 80px) }
   .toolbar { top: 8px; left: 8px; bottom: 8px }
-  .toolbar .bottom { margin-bottom: 52px }
-  .status { max-width: calc(100% - 24px); font-size: 13px }
   .mp-popup .leaflet-popup-content { width: min(300px, calc(100vw - 70px)) !important }
   .layers { top: 56px }
 }
