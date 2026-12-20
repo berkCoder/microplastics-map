@@ -267,7 +267,7 @@ NOAA_FIELDS = [
 
 def noaa_snapshot():
     """Save a compact copy of the NOAA layer. The map queries NOAA's API live;
-    this copy is only used where the page cannot reach the API (claude.ai artifacts)."""
+    this copy is only used where the page cannot reach the API (sandboxed hosts)."""
     print("NOAA NCEI snapshot (fallback for offline use) …")
     meta = fetch_json(NOAA_LAYER + "?f=json", "noaa_layer.json", refresh=True)
     edited = meta.get("editingInfo", {}).get("dataLastEditDate")
