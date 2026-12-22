@@ -63,15 +63,13 @@
 </section>
 
 <section id="helpPanel" class="panel wide" hidden aria-label="About this map">
-  <header><h2>About this map</h2><button class="close" aria-label="Close">×</button></header>
+  <header><h2>About This Map</h2><button class="close" aria-label="Close">×</button></header>
   <p>Each marker is one measured sample of microplastics: plastic particles smaller than 5&nbsp;mm. Click a marker to see how much was found, which plastics they were, their shapes, how the sample was taken and who reported it.</p>
-  <h3>How to read the colors</h3>
+  <h3>How to Read the Colors</h3>
   <p>Studies count particles in different units (per cubic meter of water, per kilogram of soil or sediment, per liter of groundwater) and with different nets and filters, so a number from soil cannot be compared with one from the ocean. Each sample's color therefore ranks it against other samples from the <b>same environment and unit</b>, in five equal-sized groups. A red lake sample is among the top fifth of lake samples on this map. Before ranking, each count is rescaled to the same particle-size range, as explained below.</p>
-  <h3>Comparing studies that used different filters</h3>
+  <h3>How I Compare Studies that Used Different Filters</h3>
   <p>Finer nets and filters catch more particles: a study that filters down to 20&nbsp;µm counts far more than a 333&nbsp;µm net tow of the same water. To compare them, the map uses the method of <a href="https://doi.org/10.1021/acs.est.0c02982" target="_blank" rel="noopener">Koelmans et al. (2020)</a>. Particle sizes follow a power law, so a count over the size range a study measured can be rescaled to a common range, here 20–5000&nbsp;µm. The slope of that power law comes from <a href="https://doi.org/10.1016/j.watres.2021.117429" target="_blank" rel="noopener">Kooi et al. (2021)</a>: 2.07 for ocean water, 2.64 for lake and river water, 2.57 for ocean sediment and beaches, 3.25 for lake and river sediment, and 2.68, their average across water and sediment, for groundwater. Soil uses 1.44, the slope the soil dataset's authors used for the same correction.</p>
   <p>Filters finer than 20&nbsp;µm are treated as 20&nbsp;µm, the usual detection limit for identifying particles. Samples that don't report their smallest particle size are shown in dark gray and not ranked. The rescaled values are estimates for comparison, not measurements; each popup shows both. You can turn rescaling off in Filters.</p>
-  <h3>Marker shapes</h3>
-  <p>Diamonds are government monitoring (USGS data releases). Circles are peer-reviewed studies, compiled by NOAA or in published research datasets. Squares are citizen science, including the Nurdle Patrol pellet counts in NOAA's database.</p>
   <h3>Limitations</h3>
   <p>Rescaling corrects for size range only. Studies also differ in how they identify plastic, and the true size distribution at a site can differ from the average slope. Coverage only shows places where scientists have sampled. Places without data does not mean plastic is absent.</p>
   <h3>Privacy</h3>
