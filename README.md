@@ -83,6 +83,21 @@ Here lo and hi are the smallest and largest particle sizes the study measured, i
 
 The choice of target range doesn't change the ranking, only the displayed estimates. Turn rescaling off in Filters to rank the measured counts instead.
 
+## Visitor numbers
+
+The site counts visits with [GoatCounter](https://www.goatcounter.com). It sets no cookies, stores no IP addresses, and is free for sites of this size. Once set up, a badge in the bottom-left corner reads "Used by X visitors in Y countries". The numbers are refreshed once a day.
+
+The GoatCounter API needs a secret token, so the page never calls it. Instead, `.github/workflows/pages.yml` deploys the site on every push and once a day. Each deploy runs `scripts/visitor_stats.py`, which fetches the totals with the token and writes `data/visitors.json`. The page reads that file. Nothing is committed back to the repository. If the API can't be reached, the deploy keeps the numbers from the live site.
+
+Setup, done once:
+
+1. Create a free account at [goatcounter.com](https://www.goatcounter.com/signup). Pick a site code, such as `microplastics-map`; your dashboard is then at `https://CODE.goatcounter.com`.
+2. Put the code in `index.html`: `<meta name="goatcounter" content="CODE">`. Until it's set, nothing is tracked and the badge stays hidden.
+3. In GoatCounter, open your username menu → **API**, and create a key that can read statistics.
+4. On GitHub, open the repository's **Settings → Secrets and variables → Actions** and add a repository secret named `GOATCOUNTER_TOKEN` with that key.
+5. Under **Settings → Pages → Build and deployment**, set **Source** to **GitHub Actions**.
+6. Push. Visits from `localhost` aren't counted.
+
 ## Files
 
 - `index.html`, `style.css`, `app.js`: the map (Leaflet 1.9.4 from cdnjs)
@@ -91,6 +106,7 @@ The choice of target range doesn't change the ranking, only the displayed estima
 - `data/noaa_snapshot.json`: fallback copy of the NOAA layer
 - `data/basemap.json`: Natural Earth layers
 - `scripts/build_data.py`: builds everything in `data/`
+- `scripts/visitor_stats.py` and `.github/workflows/pages.yml`: daily deploy with fresh visitor numbers
 - `sources/hudson/`: the Hudson River Park data files as published on Mendeley Data, kept here because Mendeley refuses scripted downloads
 
 ## License

@@ -423,6 +423,27 @@ function regionMenu() {
   }).join('');
 }
 
+function startAnalytics() {
+  const code = document.querySelector('meta[name="goatcounter"]')?.content.trim();
+  if (code && /^[a-z0-9-]+$/.test(code)) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = 'https://gc.zgo.at/count.js';
+    s.dataset.goatcounter = `https://${code}.goatcounter.com/count`;
+    document.head.append(s);
+  }
+  fetch('data/visitors.json', { cache: 'no-cache' })
+    .then(r => (r.ok ? r.json() : null))
+    .then(v => {
+      if (!(v?.visitors > 0)) return;
+      const plural = (n, w) => `${nf.format(n)} ${w}${n === 1 ? '' : 's'}`;
+      $('visitors').innerHTML = `Used by <b>${plural(v.visitors, 'visitor')}</b>${v.countries > 0 ? ` in <b>${v.countries === 1 ? '1 country' : nf.format(v.countries) + ' countries'}</b>` : ''}`;
+      $('visitors').title = v.updated ? `Counted with GoatCounter, updated ${fmtDate(v.updated)}` : 'Counted with GoatCounter';
+      $('visitors').hidden = false;
+    })
+    .catch(() => {});
+}
+
 const LABEL_ZOOM = 5;
 function radiusFor(z) { return z >= LABEL_ZOOM ? (z >= 7 ? 12.5 : 11.5) : z >= 4 ? 4.6 : z >= 3 ? 3.7 : 3; }
 
@@ -890,6 +911,7 @@ document.addEventListener('keydown', e => {
 });
 for (const id of ['searchPanel', 'filterPanel', 'sourcesPanel', 'helpPanel', 'legend']) L.DomEvent.disableScrollPropagation($(id));
 
+startAnalytics();
 buildLayerMenu();
 probeTiles().then(ok => { tilesOk = ok; buildLayerMenu(); });
 document.fonts?.load('700 12px Barlow').then(() => points.redraw());

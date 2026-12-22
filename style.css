@@ -135,6 +135,12 @@ button, input { font: inherit; color: inherit }
 .legend svg { width: 18px; height: 18px; flex: none }
 
 /* ---------- hover label ---------- */
+.visitors {
+  position: fixed; left: 76px; bottom: 12px; z-index: 999; margin: 0;
+  background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  padding: 5px 10px; font-size: 13px; color: var(--muted); box-shadow: 0 2px 8px rgba(0, 0, 0, .4); pointer-events: auto;
+}
+.visitors b { color: #e9eef1; font-weight: 600; font-variant-numeric: tabular-nums }
 .hover {
   position: fixed; z-index: 1002; pointer-events: none; transform: translate(14px, -50%);
   background: rgba(20, 25, 29, .95); border: 1px solid #4d5963; border-radius: 6px; padding: 4px 9px;
@@ -198,6 +204,7 @@ button, input { font: inherit; color: inherit }
 
 /* ---------- small screens ---------- */
 @media (max-width: 700px) {
+  .visitors { left: 68px; bottom: 8px; font-size: 12px }
   .only-small { display: grid !important }
   .legend { display: none; bottom: 64px }
   .legend.open { display: block }
